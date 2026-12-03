@@ -116,14 +116,14 @@ export function Definition({ d, definition }: { d: D; definition: boolean }) {
           <img alt="The six house scents in a row on a stone slab" src={asset(`${P}/group.webp`)} className="absolute object-cover left-[528px] h-[277px] w-[384px]" style={{ top: 370 - off }} />
           <h2 className="absolute font-sans font-normal leading-[1.5] text-[18px] text-[#2b231f] whitespace-nowrap left-[529.2px]" style={{ top: 699 - off }}>THE HOUSE SCENTS</h2>
           <p className={`absolute ${T12} whitespace-nowrap left-[820.6px]`} style={{ top: 705.1 - off }}>COLLECTION 1</p>
-          <p className={`absolute ${T14} text-justify left-[528px] w-[386px]`} style={{ top: 739.7 - off }}>{COLLECTION}</p>
+          <p className={`absolute ${T14} left-[528px] w-[386px]`} style={{ top: 739.7 - off }}>{COLLECTION}</p>
         </>
       ) : (
         <>
           <img alt="The six house scents in a row on a stone slab" src={asset(`${P}/group.webp`)} className="absolute object-cover left-[44px] h-[217px] w-[302px]" style={{ top: 292 - off }} />
           <h2 className={`absolute ${T14} whitespace-nowrap left-[45px]`} style={{ top: 550.4 - off }}>THE HOUSE SCENTS</h2>
           <p className={`absolute ${T12} whitespace-nowrap left-[268.5px]`} style={{ top: 553.5 - off }}>COLLECTION 1</p>
-          <p className={`absolute ${T12} text-justify left-[45px] w-[300px]`} style={{ top: 583.2 - off }}>{COLLECTION_P}</p>
+          <p className={`absolute ${T12} left-[45px] w-[300px]`} style={{ top: 583.2 - off }}>{COLLECTION_P}</p>
         </>
       )}
     </section>
@@ -142,7 +142,7 @@ function Card({ s, d, x }: { s: Scent; d: D; x: number }) {
         <span className={`absolute left-[6px] top-[6px] bg-[#6b625b] ${T12} !text-white whitespace-nowrap ${dk ? "px-[15px] py-[6px]" : "px-[14px] py-[5px]"}`}>{badge}</span>
       ) : null}
       <div className="absolute" style={dk ? { left: 20, top: 370, width: 319 } : { left: 12, top: 351, width: 312 }}>
-        <p className={`${T12} text-center w-full group-hover:underline`}>{s.name.toUpperCase()} (No. {s.no}) Eau De Parfum</p>
+        <p className={`${T12} text-center w-full group-hover:underline`}>{s.name} · No. {s.no}</p>
         <p className={`${T12} !text-[#6b625b] text-center w-full ${dk ? "mt-[4px]" : "mt-[3px]"}`}>{PROFILE[s.slug]}</p>
         <p className={`${T12} !text-[#6b625b] flex gap-[4px] justify-center w-full ${dk ? "mt-[6px]" : "mt-[3px]"}`}><span>From</span><span>$78.00</span></p>
       </div>
@@ -180,10 +180,10 @@ export function Related({ d, p }: { d: D; p: ProductState }) {
 }
 
 const VALUES = [
-  { icon: "icon-genderless", d: "Genderless Fragrances", p: "Genderless Fragrances" },
-  { icon: "icon-vegan", d: "Vegan & Cruelty-Free", p: "Vegan & Cruelty-Free" },
-  { icon: "icon-filled", d: "Filled to Order", p: "Filled to Order" },
-  { icon: "icon-ingredients", d: "Exceptional Ingredients", p: "Plain-Word Ingredients" },
+  { icon: "icon-genderless", d: "Genderless fragrances", p: "Genderless fragrances" },
+  { icon: "icon-vegan", d: "Vegan & cruelty-free", p: "Vegan & cruelty-free" },
+  { icon: "icon-filled", d: "Filled to order", p: "Filled to order" },
+  { icon: "icon-ingredients", d: "Plain-word ingredients", p: "Plain-word ingredients" },
 ];
 
 export function Values({ d }: { d: D }) {

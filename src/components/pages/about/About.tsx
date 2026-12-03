@@ -6,8 +6,9 @@ import { asset } from "@/lib/site";
 const INK = "text-[#2b231f]";
 const SERIF = `absolute font-serif font-normal whitespace-nowrap ${INK}`;
 const LABEL = `absolute font-mono font-normal leading-[1.3] text-[12px] tracking-[1.6px] uppercase whitespace-nowrap ${INK}`;
-const BTN = `absolute block border border-solid border-[#2b231f] overflow-clip transition-colors duration-200 hover:bg-[#2b231f] group`;
-const BTN_TEXT = `absolute font-mono font-normal leading-[1.3] text-[12px] tracking-[1.6px] uppercase whitespace-nowrap ${INK} transition-colors duration-200 group-hover:text-[#f4f0e8]`;
+/* Same pill as the site-wide secondary Button (ui.tsx) */
+const BTN = `absolute flex items-center justify-center rounded-[999px] border border-solid border-[#2b231f] transition-colors duration-200 hover:bg-[#2b231f] group`;
+const BTN_TEXT = `font-sans font-normal leading-[1.5] text-[16px] whitespace-nowrap ${INK} transition-colors duration-200 group-hover:text-[#f4f0e8]`;
 const RULE = "absolute bg-[#2b231f] h-px left-0";
 
 const P1 =
@@ -35,8 +36,8 @@ export function AboutDesktop() {
   return (
     <div className="bg-[#f7f4f0] h-[2703px] relative w-[1440px]">
       <h1 className="contents">
-        <span className={`${SERIF} leading-[1.1] left-[493.95px] text-[48px] top-[46.4px]`}>MIXED BY HAND,</span>
-        <span className={`${SERIF} leading-[1.1] left-[496.32px] text-[48px] top-[587.87px]`}>NAMED FOR YOU</span>
+        <span className={`${SERIF} -translate-x-1/2 leading-[1.1] left-[720px] text-[48px] top-[46.4px]`}>Mixed by hand,</span>
+        <span className={`${SERIF} -translate-x-1/2 italic leading-[1.1] left-[720px] text-[48px] top-[587.87px]`}>named for you.</span>
       </h1>
       <Photo src="/img/about/hero.webp" alt={ALT.hero} className="h-[370px] left-[572px] top-[163px] w-[296px]" />
 
@@ -49,15 +50,15 @@ export function AboutDesktop() {
       <p className={`${LABEL} left-[1286.18px] top-[1370.85px]`}>ORDER</p>
 
       <h2 className={`${SERIF} -translate-x-1/2 leading-[1.1] left-[721.15px] text-[48px] text-center top-[1552.87px]`}>
-        SCENT MADE<br />WITH INTENTION
+        Scent made<br /><span className="italic">with intention.</span>
       </h2>
-      <p className={`absolute font-sans font-normal leading-[1.5] left-[548px] text-[18px] top-[1684.9px] whitespace-nowrap ${INK}`}>
-        MIXED IN LOS ANGELES, CALIFORNIA
+      <p className={`${LABEL} -translate-x-1/2 left-[720px] top-[1690px]`}>
+        Mixed in Los Angeles, California
       </p>
-      <p className={`absolute font-sans font-normal leading-[1.4] left-[374px] text-[12px] text-justify top-[1754.27px] w-[331px] ${INK}`}>{P1}</p>
-      <p className={`absolute font-sans font-normal leading-[1.4] left-[735px] text-[12px] text-justify top-[1754.27px] w-[331px] ${INK}`}>{P2}</p>
+      <p className={`absolute font-sans font-normal leading-[1.4] left-[374px] text-[14px] top-[1744px] w-[331px] ${INK}`}>{P1}</p>
+      <p className={`absolute font-sans font-normal leading-[1.4] left-[735px] text-[14px] top-[1744px] w-[331px] ${INK}`}>{P2}</p>
       <Link href="/scents/" className={`${BTN} h-[50px] left-[587px] top-[1891.27px] w-[266px]`}>
-        <span className={`${BTN_TEXT} left-[28px] top-[16px]`}>SHOP THE HOUSE SCENTS</span>
+        <span className={BTN_TEXT}>Shop the house scents</span>
       </Link>
 
       <p className={`${LABEL} left-[103.51px] top-[2132.85px]`}>MADE</p>
@@ -75,8 +76,8 @@ export function AboutPhone() {
   return (
     <div className="bg-[#f7f4f0] h-[2186px] relative w-[390px]">
       <h1 className="contents">
-        <span className={`${SERIF} leading-[1.25] left-[56px] text-[24px] top-[24px]`}>MIXED BY HAND,</span>
-        <span className={`${SERIF} leading-[1.25] left-[58px] text-[24px] top-[440px]`}>NAMED FOR YOU</span>
+        <span className={`${SERIF} -translate-x-1/2 leading-[1.25] left-[195px] text-[28px] top-[22px]`}>Mixed by hand,</span>
+        <span className={`${SERIF} -translate-x-1/2 italic leading-[1.25] left-[195px] text-[28px] top-[436px]`}>named for you.</span>
       </h1>
       <Photo src="/img/about/hero.webp" alt={ALT.hero} className="h-[330px] left-[65px] top-[86px] w-[260px]" />
 
@@ -89,15 +90,15 @@ export function AboutPhone() {
       <p className={`${LABEL} left-[323px] top-[796px]`}>ORDER</p>
 
       <h2 className={`${SERIF} -translate-x-1/2 leading-[1.25] left-[195.5px] text-[24px] text-center top-[862px]`}>
-        SCENT MADE<br />WITH INTENTION
+        Scent made<br /><span className="italic">with intention.</span>
       </h2>
-      <p className={`absolute font-sans font-normal leading-[1.5] left-[69px] text-[14px] top-[946px] whitespace-nowrap ${INK}`}>
-        MIXED IN LOS ANGELES, CALIFORNIA
+      <p className={`${LABEL} -translate-x-1/2 left-[195px] top-[950px]`}>
+        Mixed in Los Angeles, California
       </p>
-      <p className={`absolute font-sans font-normal leading-[1.5] left-[16px] text-[14px] text-justify top-[995px] w-[358px] ${INK}`}>{P1}</p>
-      <p className={`absolute font-sans font-normal leading-[1.5] left-[16px] text-[14px] text-justify top-[1121px] w-[358px] ${INK}`}>{P2}</p>
+      <p className={`absolute font-sans font-normal leading-[1.5] left-[16px] text-[14px] top-[995px] w-[358px] ${INK}`}>{P1}</p>
+      <p className={`absolute font-sans font-normal leading-[1.5] left-[16px] text-[14px] top-[1121px] w-[358px] ${INK}`}>{P2}</p>
       <Link href="/scents/" className={`${BTN} h-[48px] left-[16px] top-[1263px] w-[358px]`}>
-        <span className={`${BTN_TEXT} left-[67.5px] top-[14px]`}>SHOP THE HOUSE SCENTS</span>
+        <span className={BTN_TEXT}>Shop the house scents</span>
       </Link>
 
       <p className={`${LABEL} left-[16px] top-[1359px]`}>MADE</p>

@@ -112,7 +112,8 @@ function PhoneMain({ p }: { p: ProductState }) {
         </div>
       ) : null}
       <div className="flex flex-col items-start px-[16px] w-[390px]" style={{ marginTop: c.thumbs ? 11 : 15 }}>
-        <h1 className="font-sans font-normal leading-[1.5] text-[16px] text-[#2b231f] w-[358px]">{c.title}</h1>
+        <h1 className="font-serif font-normal leading-[1.1] text-[32px] text-[#2b231f] w-[358px]">{c.scent.name}</h1>
+        <p className="fn-label text-[#6b625b] mt-[8px] w-[358px]">No. {c.scent.no} · Eau de parfum</p>
         <p className={`${T12} mt-[15px] w-[358px]`}>{c.scent.mood}</p>
         <Callout ships={p.ships} className="mt-[14px] min-h-[50px] w-[358px] gap-[16px] pl-[16px] pr-[32px] pt-[11px] pb-[5px] items-start [&>svg]:mt-[7px]" textClass="w-[280px]" />
         <div className="mt-[42px]"><SizeTiles p={p} idp="p" /></div>
@@ -132,7 +133,7 @@ function PhoneMain({ p }: { p: ProductState }) {
         <div id="panel-p" role="tabpanel" aria-labelledby={`tab-p-${p.tab}`} className="flex flex-col items-start mt-[25px]">
           {p.tab === "description" ? (
             <>
-              <p className={`${T14} whitespace-nowrap`}>FRAGRANCE PROFILE: {c.profile}</p>
+              <p className="fn-label text-[#2b231f] whitespace-nowrap">Fragrance profile · {c.profile}</p>
               <div className="mt-[13px]"><Divider w={343} /></div>
               <p className={`${T14} mt-[19px] w-[343px]`}>{c.story}</p>
               <p className={`${T14} !text-[#6b625b] mt-[16px] w-[343px]`}>{DISCLAIMER}</p>

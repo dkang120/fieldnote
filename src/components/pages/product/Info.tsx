@@ -14,7 +14,9 @@ export function Info({ p, device }: { p: ProductState; device: "d" | "t" }) {
   const input = "bg-white border border-[#2b231f] border-solid h-[47px] pl-[14px] w-[270px] font-sans font-normal leading-[1.5] text-[14px] text-[#2b231f] outline-none focus:border-[1.5px]";
   return (
     <div className="flex flex-col items-start relative shrink-0" style={{ width: W }}>
-      <h1 className="font-serif font-normal leading-[1.3] not-italic text-[20px] text-[#2b231f] whitespace-nowrap">{c.title}</h1>
+      <h1 className="font-serif font-normal leading-[1.1] text-[40px] text-[#2b231f] whitespace-nowrap">{c.scent.name}</h1>
+      <Gap h={10} />
+      <p className="fn-label text-[#6b625b] whitespace-nowrap">No. {c.scent.no} · Eau de parfum</p>
       <Gap h={20} />
       <p className={`${T14} whitespace-nowrap`}>{c.scent.mood}</p>
       <Gap h={20} />
@@ -47,7 +49,7 @@ export function Info({ p, device }: { p: ProductState; device: "d" | "t" }) {
       <div id={`panel-${idp}`} role="tabpanel" aria-labelledby={`tab-${idp}-${p.tab}`} className="flex flex-col items-start">
         {p.tab === "description" ? (
           <>
-            <p className={`${T14} whitespace-nowrap`}>FRAGRANCE PROFILE: {c.profile}</p>
+            <p className="fn-label text-[#2b231f] whitespace-nowrap">Fragrance profile · {c.profile}</p>
             <Gap h={17} />
             <Divider w={storyW} />
             <Gap h={19} />

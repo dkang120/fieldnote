@@ -61,3 +61,7 @@
 .link-hover:hover { opacity: .6; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Type roles (brand guide: Instrument Serif headings, Figtree UI/body, IBM Plex Mono labels).
+   One label style site-wide: Plex Mono 12px, uppercase, 1.6px tracking. */
+.fn-label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 400; font-size: 12px; line-height: 1.3; letter-spacing: 1.6px; text-transform: uppercase; }

@@ -20,7 +20,7 @@ export interface GalleryImage { src: string; thumb: string; alt: string }
 
 export interface ProductContent {
   scent: Scent;
-  /** e.g. "FIG STUDY (No. 02) Eau De Parfum" */
+  /** e.g. "Fig Study · No. 02 · Eau de parfum" */
   title: string;
   profile: string;
   story: string;
@@ -40,7 +40,7 @@ export const HELPER = "Printed on your label with the date it's filled. Up to 16
 export const LABEL_MAX = 16;
 
 export function contentFor(s: Scent): ProductContent {
-  const title = `${s.name.toUpperCase()} (No. ${s.no}) Eau De Parfum`;
+  const title = `${s.name} · No. ${s.no} · Eau de parfum`;
   const profile = PROFILE[s.slug] ?? s.family;
   if (s.slug === "fig-study") {
     const alt = (what: string) => `Fig Study eau de parfum, ${what}`;

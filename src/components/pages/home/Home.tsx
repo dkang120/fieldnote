@@ -12,8 +12,9 @@ function Img({ src, className = "", alt = "", eager = false }: { src: string; cl
   return <img alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" src={img(src)} className={`absolute max-w-none object-cover ${className}`} />;
 }
 
-const EYEBROW = "font-sans font-medium leading-[1.3] text-[12px] tracking-[0.72px] uppercase whitespace-nowrap";
-const MONO_EYEBROW = "font-mono font-normal leading-[1.3] text-[12px] tracking-[1.6px] uppercase text-[#6b625b] whitespace-nowrap";
+/* One label style site-wide (globals.css .fn-label: Plex Mono 12, caps, 1.6px) */
+const EYEBROW = "fn-label whitespace-nowrap";
+const MONO_EYEBROW = "fn-label text-[#6b625b] whitespace-nowrap";
 
 const PRODUCTS = [
   { name: "Library Musk", slug: "library-musk", notes: "Aldehydes, Musk", img: "bottle.webp" },

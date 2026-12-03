@@ -8,7 +8,7 @@ import { QTY_MAX } from "@/lib/cart-types";
 import { PRICES, asset } from "@/lib/site";
 import { ChevronRight } from "@/components/icons";
 
-export const TITLE = "The Discovery Set + $22 Credit";
+export const TITLE = "The Discovery Set";
 const ITEM = { item_id: "DS-06", item_name: "Discovery Set", item_category: "discovery" as const, price: PRICES.discovery };
 
 /** Adds the Discovery Set (DiscoveryLine, $22) to the bag. Same action for the main button, sticky bar and phone cart bar. */
@@ -170,11 +170,11 @@ export const DISCLAIMER = "*Vials are filled on order and may show slight color 
 export const STEPS = [
   "Step 1 Your Discovery Set includes a code worth $22 toward any full-size Fieldnote bottle.",
   "Step 2 Wear one vial a day until a scent feels like yours.",
-  "Step 3 Visit fieldnote.co, choose your scent and size, and add your name and city for the label.",
+  "Step 3 Visit fieldnotela.com, choose your scent and size, and add your name and city for the label.",
   "Step 4 Enter your code at checkout and the $22 comes off your order.",
   "Step 5 We mix, fill and label your bottle at the next bench session and ship it the next weekday. Codes are valid for 90 days and can be used once.",
 ];
-export const REDEEM = "How To Redeem Your Credit and Find Your Signature Scent";
+export const REDEEM = "How to redeem your credit and find your signature scent";
 export const TABS = ["Description", "Notes", "Ingredients"] as const;
 export type Tab = (typeof TABS)[number];
 export const INGREDIENTS_NOTE = "A full ingredient list is printed on each box.";
@@ -182,24 +182,24 @@ export const INGREDIENTS_NOTE = "A full ingredient list is printed on each box."
 export interface Slide { name: string; no: string; sub: string; line: string; notes: [string, string, string]; d: string; p: string }
 export const FAMILIES: { name: string; words: string; slides: [Slide, Slide] }[] = [
   {
-    name: "FRESH", words: "uplifting / clean / bright / easy",
+    name: "Fresh", words: "uplifting / clean / bright / easy",
     slides: [
-      { name: "FIELD VETIVER", no: "03", sub: "CUT GRASS, GRAPEFRUIT PEEL", line: "FRESH GREEN VETIVER", notes: ["Grapefruit, Pink Pepper", "Clary Sage, Geranium", "Haitian Vetiver, Oakmoss"], d: "sd-vetiver", p: "sp-vetiver" },
-      { name: "SALT HOUR", no: "05", sub: "SKIN AFTER THE OCEAN", line: "SALTY MINERAL CITRUS", notes: ["Sea Salt, Lemon", "Ambrette, Sage", "Driftwood, Mineral Musk"], d: "sd-salt", p: "sp-salt" },
+      { name: "Field Vetiver", no: "03", sub: "Cut grass, grapefruit peel", line: "FRESH GREEN VETIVER", notes: ["Grapefruit, Pink Pepper", "Clary Sage, Geranium", "Haitian Vetiver, Oakmoss"], d: "sd-vetiver", p: "sp-vetiver" },
+      { name: "Salt Hour", no: "05", sub: "Skin after the ocean", line: "SALTY MINERAL CITRUS", notes: ["Sea Salt, Lemon", "Ambrette, Sage", "Driftwood, Mineral Musk"], d: "sd-salt", p: "sp-salt" },
     ],
   },
   {
-    name: "WOODY", words: "smooth / grounded / quiet / warm",
+    name: "Woody", words: "smooth / grounded / quiet / warm",
     slides: [
-      { name: "FIG STUDY", no: "02", sub: "GREEN FIG LEAF", line: "GREEN WOODY FIG", notes: ["Green Fig Leaf", "Ripe Fig", "Dry Cedar"], d: "sd-fig", p: "sp-fig" },
-      { name: "LIBRARY MUSK", no: "01", sub: "CLEAN SHEETS, OLD PAPER", line: "SOFT CLEAN MUSK", notes: ["Aldehydes, Pear Skin", "Iris, White Tea", "Clean Musk, Cashmeran"], d: "sd-musk", p: "sp-musk" },
+      { name: "Fig Study", no: "02", sub: "Green fig leaf", line: "GREEN WOODY FIG", notes: ["Green Fig Leaf", "Ripe Fig", "Dry Cedar"], d: "sd-fig", p: "sp-fig" },
+      { name: "Library Musk", no: "01", sub: "Clean sheets, old paper", line: "SOFT CLEAN MUSK", notes: ["Aldehydes, Pear Skin", "Iris, White Tea", "Clean Musk, Cashmeran"], d: "sd-musk", p: "sp-musk" },
     ],
   },
   {
-    name: "WARM", words: "close / nostalgic / rich / soft",
+    name: "Warm", words: "close / nostalgic / rich / soft",
     slides: [
-      { name: "LATE TEA", no: "04", sub: "BLACK TEA, OPEN NOTEBOOK", line: "WARM TEA AMBER", notes: ["Black Tea, Cardamom", "Orange Blossom, Honey", "Amber, Tonka Bean"], d: "sd-tea", p: "sp-tea" },
-      { name: "WORN LEATHER", no: "06", sub: "A WELL-WORN SUEDE JACKET", line: "SMOKY SUEDE LEATHER", notes: ["Saffron, Black Pepper", "Suede, Raspberry Leaf", "Birch Tar, Sandalwood"], d: "sd-leather", p: "sp-leather" },
+      { name: "Late Tea", no: "04", sub: "Black tea, open notebook", line: "WARM TEA AMBER", notes: ["Black Tea, Cardamom", "Orange Blossom, Honey", "Amber, Tonka Bean"], d: "sd-tea", p: "sp-tea" },
+      { name: "Worn Leather", no: "06", sub: "A well-worn suede jacket", line: "SMOKY SUEDE LEATHER", notes: ["Saffron, Black Pepper", "Suede, Raspberry Leaf", "Birch Tar, Sandalwood"], d: "sd-leather", p: "sp-leather" },
     ],
   },
 ];

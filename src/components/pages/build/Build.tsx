@@ -16,7 +16,7 @@ const INK = "text-[#2b231f]";
 const MUTED = "text-[#6b625b]";
 /** Figma sets the button label 1px lower than the browser does. */
 const BTN_TEXT = "text-[16px] leading-[1.5] relative top-[1px]";
-const EYEBROW = "font-sans font-medium leading-[16px] text-[12px] tracking-[0.72px] uppercase whitespace-nowrap";
+const EYEBROW = "fn-label whitespace-nowrap";
 
 const stepId = (dev: Dev, i: number) => `build-${dev}-step-${i + 1}`;
 
@@ -28,7 +28,7 @@ function scrollToStep(dev: Dev, i: number) {
 
 function StepIndex({ s, dev }: { s: BuildState; dev: Dev }) {
   return (
-    <nav aria-label="Builder steps" className={`flex font-sans font-medium items-start leading-[16px] text-[12px] tracking-[0.72px] uppercase whitespace-pre ${dev === "d" ? "gap-[32px]" : "gap-[20px]"}`}>
+    <nav aria-label="Builder steps" className={`flex fn-label items-start whitespace-pre ${dev === "d" ? "gap-[32px]" : "gap-[20px]"}`}>
       {STEPS.map((label, i) => {
         const on = i === s.reached;
         return (
@@ -157,7 +157,7 @@ function LabelField({ s, dev, field }: { s: BuildState; dev: Dev; field: "name" 
   return (
     <div className={`flex flex-col gap-[12px] items-start ${dev === "d" ? "w-[520px]" : "w-[358px]"}`}>
       <div className={`flex items-start justify-between text-[12px] ${MUTED} w-full whitespace-nowrap`}>
-        <label htmlFor={id} className="font-sans font-medium leading-[16px] tracking-[0.72px] uppercase">
+        <label htmlFor={id} className="fn-label">
           {field === "name" ? "Name on the label" : "City"}
         </label>
         <p className="font-mono leading-[17px]" aria-hidden>{String(shown.length).padStart(2, "0")}/{max}</p>

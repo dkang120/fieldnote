@@ -36,13 +36,15 @@ function Hero({ reserveRef }: { reserveRef: React.RefObject<HTMLDivElement> }) {
       </div>
 
       <div className="relative flex flex-col items-start ml-[805px] pt-[90px] pb-[74px] w-[550px]">
-        <h1 className="font-serif leading-[1.3] text-[20px] text-[#2b231f] whitespace-nowrap">{TITLE}</h1>
-        <div className="h-[46px] shrink-0" />
+        <h1 className="font-serif leading-[1.1] text-[40px] text-[#2b231f] whitespace-nowrap">{TITLE}</h1>
+        <div className="h-[10px] shrink-0" />
+        <p className="fn-label text-[#6b625b] whitespace-nowrap">6 vials · 2 ml each · $22 credit</p>
+        <div className="h-[30px] shrink-0" />
         <OptionSelected />
         <div className="h-[16px] shrink-0" />
         <div className="bg-white flex gap-[16px] h-[60px] items-center px-[20px] py-[13px] w-[550px]">
           <FeatureCheck className="shrink-0 size-[14px]" />
-          <p className="font-sans font-normal leading-[1.4] text-[12px] text-[#2b231f] whitespace-nowrap">INCLUDES $22 CREDIT TOWARD YOUR FIRST FULL BOTTLE</p>
+          <p className="fn-label text-[#2b231f] whitespace-nowrap">Includes a $22 credit toward your first bottle</p>
         </div>
         <div className="h-[26px] shrink-0" />
         <div ref={reserveRef} className="flex gap-[10px] items-start">
@@ -53,7 +55,7 @@ function Hero({ reserveRef }: { reserveRef: React.RefObject<HTMLDivElement> }) {
         <div className="bg-white flex gap-[16px] h-[134px] items-start px-[20px] py-[13px] w-[550px]">
           <GiftIcon />
           <div className="flex flex-col font-sans font-normal gap-[4px] items-start text-[14px] text-[#2b231f] whitespace-nowrap">
-            <p className="leading-[1.5]">How To Use Your Set</p>
+            <p className="leading-[1.5]">How to use your set</p>
             <ul className="list-disc marker:text-[10px]">
               {HOW_TO_USE.map((t) => <li key={t} className="ms-[21px] leading-[1.5]">{t}</li>)}
             </ul>
@@ -101,14 +103,14 @@ function Accordion() {
       <div className="absolute h-full left-[176px] top-0 w-[1088px]">
         <div className="absolute bg-[#d1cdc4] h-px left-0 top-0 w-[1088px]" />
         <button type="button" aria-expanded={open} aria-controls="ds-redeem-d" onClick={() => setOpen(!open)} className="absolute left-0 top-0 h-[68px] w-[1088px] text-left">
-          <h2 className="absolute font-sans font-normal leading-[1.5] left-0 text-[16px] text-[#2b231f] top-[21.5px] whitespace-nowrap">FROM DISCOVERY TO BOTTLE</h2>
+          <h2 className="absolute fn-label left-0 text-[#2b231f] top-[26px] whitespace-nowrap">From Discovery to bottle</h2>
           <ChevronRight className={`absolute left-[1068px] size-[14px] top-[10px] text-[#2b231f] ${open ? "-rotate-90" : "rotate-90"}`} />
         </button>
         {open ? (
           <div id="ds-redeem-d">
             <p className="absolute font-sans font-normal leading-[1.5] left-0 text-[16px] text-[#2b231f] top-[108px] whitespace-nowrap">{REDEEM}</p>
-            <div className="absolute font-sans font-normal left-0 text-[12px] text-[#2b231f] top-[138px] w-[1088px]">
-              {STEPS.map((s) => <p key={s} className="leading-[17px]">{s}</p>)}
+            <div className="absolute font-sans font-normal left-0 text-[14px] text-[#2b231f] top-[144px] w-[1088px]">
+              {STEPS.map((s) => <p key={s} className="leading-[21px]">{s}</p>)}
             </div>
           </div>
         ) : null}
@@ -118,11 +120,11 @@ function Accordion() {
 }
 
 const EDITORIAL = [
-  { n: "01", title: "THE SIX", titleLeft: 899, img: "ed-1", pTop: 451, labels: null as null | [string, number][],
+  { n: "01", title: "The six", titleLeft: 899, img: "ed-1", pTop: 451, labels: null as null | [string, number][],
     p: "Six house scents, from green and fresh to dry and woody. Each one is built to be worn every day, close to the skin, and each vial gives you about a week of real wear to decide." },
-  { n: "02", title: "FILLED TO ORDER", titleLeft: 816, img: "ed-2", pTop: 433, labels: [["BLEND", 471], ["FILL", 519], ["LABEL", 557], ["SHIP", 604]] as [string, number][],
+  { n: "02", title: "Filled to order", titleLeft: 816, img: "ed-2", pTop: 433, labels: [["BLEND", 471], ["FILL", 519], ["LABEL", 557], ["SHIP", 604]] as [string, number][],
     p: "Nothing sits in a warehouse. Your full bottle is mixed at the next bench session after you order, filled by hand, and shipped the next weekday." },
-  { n: "03", title: "YOUR NAME ON IT", titleLeft: 810, img: "ed-3", pTop: 433, labels: [["NAME", 471], ["CITY", 516], ["DATE", 556]] as [string, number][],
+  { n: "03", title: "Your name on it", titleLeft: 810, img: "ed-3", pTop: 433, labels: [["NAME", 471], ["CITY", 516], ["DATE", 556]] as [string, number][],
     p: "Every full bottle carries the name you choose, your city, and the date it was filled — so you always know exactly when it was made, and who it was made for." },
 ];
 const SIX = ["LIBRARY MUSK", "FIG STUDY", "FIELD VETIVER", "LATE TEA", "SALT HOUR", "WORN LEATHER"];
@@ -132,19 +134,13 @@ function Editorial({ e }: { e: (typeof EDITORIAL)[number] }) {
     <section className="bg-[#f7f4f0] h-[640px] relative w-[1440px]">
       <p className="absolute font-serif leading-[1.25] left-[471px] text-[24px] text-[#2b231f] top-[40px] whitespace-nowrap">{e.n}</p>
       <div className="absolute bg-[#2b231f] h-px left-[471px] top-[76px] w-[80px]" />
-      <h2 className="absolute font-serif leading-[1.25] text-[24px] text-[#2b231f] top-[41px] whitespace-nowrap" style={{ left: e.titleLeft }}>{e.title}</h2>
+      <h2 className="absolute font-serif leading-[1.25] text-[24px] text-[#2b231f] top-[41px] whitespace-nowrap" style={{ right: 471 }}>{e.title}</h2>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img alt="" loading="lazy" decoding="async" src={asset(`/img/discovery/${e.img}.webp`)} className="absolute h-[290px] left-[471px] top-[101px] w-[498px] object-cover" />
-      {e.labels ? (
-        e.labels.map(([t, l]) => (
-          <p key={t} className="absolute font-sans font-normal leading-[1.4] text-[12px] text-[#2b231f] top-[409px] whitespace-nowrap" style={{ left: l }}>{t}</p>
-        ))
-      ) : (
-        <div className="absolute flex flex-wrap gap-[4px_16px] items-start font-sans font-normal leading-[1.4] left-[471px] text-[12px] text-[#2b231f] top-[409px] w-[498px] whitespace-nowrap">
-          {SIX.map((s) => <p key={s}>{s}</p>)}
-        </div>
-      )}
-      <p className="absolute font-sans font-normal leading-[1.4] left-[471px] text-[12px] text-[#6b625b] text-justify w-[498px]" style={{ top: e.pTop }}>{e.p}</p>
+      <div className="absolute flex flex-wrap gap-[6px_18px] items-start fn-label left-[471px] text-[#2b231f] top-[409px] w-[498px] whitespace-nowrap">
+        {(e.labels ? e.labels.map(([t]) => t) : SIX).map((s) => <p key={s}>{s}</p>)}
+      </div>
+      <p className="absolute font-sans font-normal leading-[1.4] left-[471px] text-[14px] leading-[1.5] text-[#6b625b] w-[498px]" style={{ top: e.pTop + 8 }}>{e.p}</p>
     </section>
   );
 }
@@ -169,7 +165,7 @@ function Slideshow({ f }: { f: (typeof FAMILIES)[number] }) {
           <div className="absolute bg-white font-sans font-normal h-[112px] left-0 top-[520px] w-[498px] whitespace-nowrap">
             <h3 className="absolute leading-[1.5] left-[20px] text-[18px] text-[#2b231f] top-[20px]">{s.name}</h3>
             <p className="absolute leading-[1.4] left-[20px] text-[12px] text-[#6b625b] top-[45px]">{s.sub}</p>
-            <p className="absolute leading-[1.4] left-[250px] text-[12px] text-[#2b231f] top-[20px]">{s.line}</p>
+            <p className="absolute fn-label left-[250px] text-[#2b231f] top-[22px]">{s.line}</p>
             <div className="absolute left-[250px] top-[38px]"><NoteLines notes={s.notes} /></div>
           </div>
         </div>

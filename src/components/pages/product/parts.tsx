@@ -27,7 +27,7 @@ export function Callout({ ships, className, textClass }: { ships: string | null;
   return (
     <div className={`bg-[#f7f4f0] flex relative shrink-0 ${className}`}>
       <Check className="relative shrink-0 size-[14px] text-[#d1cdc4]" />
-      <p className={`${T12} ${textClass}`}>Filled to Order: Mixed within 48 hours{ships ? ` | Ships ${ships}` : ""}</p>
+      <p className={`${T12} ${textClass}`}>Filled to order: mixed within 48 hours{ships ? ` · ships ${ships}` : ""}</p>
     </div>
   );
 }

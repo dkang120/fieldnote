@@ -68,7 +68,7 @@ export function Newsletter({ device }: { device: Device }) {
         </div>
         <button
           type="submit"
-          className="absolute border border-[#f4f0e8] border-solid overflow-clip flex items-center justify-center hover:bg-[#f4f0e8] group transition-colors"
+          className="absolute rounded-[999px] border border-[#f4f0e8] border-solid overflow-clip flex items-center justify-center hover:bg-[#f4f0e8] group transition-colors"
           style={{ left: g.x, top: g.btnY, width: g.btnW, height: g.btnH }}
         >
           <span className={`leading-[1.3] text-[12px] tracking-[1.6px] uppercase whitespace-nowrap ${mono} group-hover:text-[#2b231f]`}>Join</span>

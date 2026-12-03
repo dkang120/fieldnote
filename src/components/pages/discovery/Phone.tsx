@@ -32,11 +32,11 @@ function Main({ reserveRef }: { reserveRef: React.RefObject<HTMLDivElement> }) {
         <div className="absolute h-[84px] left-[16px] overflow-x-auto no-scrollbar top-[410px] w-[374px]">
           <Thumbs active={g.i} onPick={g.setI} />
         </div>
-        <h1 className="absolute font-sans font-normal leading-[1.5] left-[16px] text-[16px] text-[#2b231f] top-[505px] w-[358px]">{TITLE}</h1>
+        <h1 className="absolute font-serif font-normal leading-[1.2] left-[16px] text-[28px] text-[#2b231f] top-[500px] w-[358px]">{TITLE}</h1>
         <OptionSelected className="absolute left-[16px] top-[549px]" />
         <div className="absolute bg-white h-[50px] left-[16px] top-[682px] w-[358px]">
           <FeatureCheck className="absolute left-[16px] size-[14px] top-[18px]" />
-          <p className="absolute font-sans font-normal leading-[1.4] left-[46px] text-[12px] text-[#2b231f] top-[11px] w-[296px]">INCLUDES $22 CREDIT TOWARD YOUR FIRST FULL BOTTLE</p>
+          <p className="absolute fn-label left-[46px] text-[#2b231f] top-[9px] w-[296px]">Includes a $22 credit toward your first bottle</p>
         </div>
         <div ref={reserveRef} className="absolute left-[16px] top-[746px] h-[44px] w-[358px]">
           <QtySelect value={qty} onChange={setQty} className="!absolute left-0 top-[2px] h-[40px] w-[105px]" textClass="pl-[14px] text-[14px] leading-[1.5]" chevronClass="left-[78px] top-[13px] size-[12px]" />
@@ -44,7 +44,7 @@ function Main({ reserveRef }: { reserveRef: React.RefObject<HTMLDivElement> }) {
         </div>
         <div className="absolute bg-white h-[116px] left-[16px] top-[808px] w-[358px]">
           <GiftIcon className="!absolute left-[16px] top-[13px]" />
-          <p className="absolute font-sans font-normal leading-[1.4] left-[46px] text-[12px] text-[#2b231f] top-[13px] whitespace-nowrap">How To Use Your Set</p>
+          <p className="absolute font-sans font-normal leading-[1.4] left-[46px] text-[12px] text-[#2b231f] top-[13px] whitespace-nowrap">How to use your set</p>
           <ul className="absolute font-sans font-normal left-[46px] list-disc marker:text-[10px] text-[14px] text-[#2b231f] top-[36px] w-[296px]">
             {HOW_TO_USE.map((t) => <li key={t} className="ms-[21px] leading-[1.5]">{t}</li>)}
           </ul>
@@ -80,16 +80,16 @@ function Main({ reserveRef }: { reserveRef: React.RefObject<HTMLDivElement> }) {
       </div>
 
       <div className="pt-[28px] pb-[40px] px-[16px]">
-        <div className={`border-[#d1cdc4] border-b border-solid border-t relative w-[358px] ${open ? "h-[300px]" : "h-[59px]"}`}>
+        <div className={`border-[#d1cdc4] border-b border-solid border-t relative w-[358px] ${open ? "h-[380px]" : "h-[59px]"}`}>
           <button type="button" aria-expanded={open} aria-controls="ds-redeem-p" onClick={() => setOpen(!open)} className="absolute h-[57px] left-0 top-[-1px] w-[358px] text-left">
-            <h2 className="absolute font-sans font-normal leading-[1.4] left-0 text-[12px] text-[#2b231f] top-[21.5px] whitespace-nowrap">FROM DISCOVERY TO BOTTLE</h2>
+            <h2 className="absolute fn-label left-0 text-[#2b231f] top-[21.5px] whitespace-nowrap">From Discovery to bottle</h2>
             <ChevronRight className={`absolute left-[344px] size-[14px] top-[21.5px] text-[#2b231f] ${open ? "-rotate-90" : "rotate-90"}`} />
           </button>
           {open ? (
             <div id="ds-redeem-p">
               <p className="absolute font-sans font-normal leading-[1.4] left-0 text-[12px] text-[#2b231f] top-[72px] w-[358px]">{REDEEM}</p>
-              <div className="absolute font-sans font-normal left-0 text-[12px] text-[#2b231f] top-[97px] w-[358px]">
-                {STEPS.map((s) => <p key={s} className="leading-[17px]">{s}</p>)}
+              <div className="absolute font-sans font-normal left-0 text-[14px] text-[#2b231f] top-[100px] w-[358px] flex flex-col gap-[6px]">
+                {STEPS.map((s) => <p key={s} className="leading-[20px]">{s}</p>)}
               </div>
             </div>
           ) : null}
@@ -100,11 +100,11 @@ function Main({ reserveRef }: { reserveRef: React.RefObject<HTMLDivElement> }) {
 }
 
 const EDITORIAL = [
-  { n: "01", title: "THE SIX", titleLeft: 304, img: "ed-1", pTop: 365, labels: ["LIBRARY MUSK", "FIG STUDY", "FIELD VETIVER", "LATE TEA", "SALT HOUR", "WORN LEATHER"],
+  { n: "01", title: "The six", titleLeft: 304, img: "ed-1", pTop: 365, labels: ["LIBRARY MUSK", "FIG STUDY", "FIELD VETIVER", "LATE TEA", "SALT HOUR", "WORN LEATHER"],
     p: "Six house scents, from green and fresh to dry and woody. Each one is built to be worn every day, close to the skin, and each vial gives you about a week of real wear to decide." },
-  { n: "02", title: "FILLED TO ORDER", titleLeft: 221, img: "ed-2", pTop: 345, labels: ["BLEND", "FILL", "LABEL", "SHIP"],
+  { n: "02", title: "Filled to order", titleLeft: 221, img: "ed-2", pTop: 345, labels: ["BLEND", "FILL", "LABEL", "SHIP"],
     p: "Nothing sits in a warehouse. Your full bottle is mixed at the next bench session after you order, filled by hand, and shipped the next weekday." },
-  { n: "03", title: "YOUR NAME ON IT", titleLeft: 215, img: "ed-3", pTop: 345, labels: ["NAME", "CITY", "DATE"],
+  { n: "03", title: "Your name on it", titleLeft: 215, img: "ed-3", pTop: 345, labels: ["NAME", "CITY", "DATE"],
     p: "Every full bottle carries the name you choose, your city, and the date it was filled — so you always know exactly when it was made, and who it was made for." },
 ];
 
@@ -113,13 +113,13 @@ function Editorial({ e }: { e: (typeof EDITORIAL)[number] }) {
     <section className="bg-[#f7f4f0] h-[508px] relative w-[390px]">
       <p className="absolute font-serif leading-[1.25] left-[16px] text-[24px] text-[#2b231f] top-[32px] whitespace-nowrap">{e.n}</p>
       <div className="absolute bg-[#2b231f] h-px left-[16px] top-[68px] w-[80px]" />
-      <h2 className="absolute font-serif leading-[1.25] text-[24px] text-[#2b231f] top-[33px] whitespace-nowrap" style={{ left: e.titleLeft }}>{e.title}</h2>
+      <h2 className="absolute font-serif leading-[1.25] text-[24px] text-[#2b231f] top-[33px] whitespace-nowrap" style={{ right: 16 }}>{e.title}</h2>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img alt="" loading="lazy" decoding="async" src={asset(`/img/discovery/${e.img}.webp`)} className="absolute h-[208px] left-[16px] top-[93px] w-[358px] object-cover" />
-      <div className="absolute flex flex-wrap gap-[6px_20px] items-start font-sans font-normal leading-[1.4] left-[16px] text-[12px] text-[#2b231f] top-[319px] w-[358px] whitespace-nowrap">
+      <div className="absolute flex flex-wrap gap-[6px_18px] items-start fn-label left-[16px] text-[#2b231f] top-[319px] w-[358px] whitespace-nowrap">
         {e.labels.map((s) => <p key={s}>{s}</p>)}
       </div>
-      <p className="absolute font-sans font-normal leading-[1.4] left-[16px] text-[12px] text-[#6b625b] text-justify w-[358px]" style={{ top: e.pTop }}>{e.p}</p>
+      <p className="absolute font-sans font-normal leading-[1.4] left-[16px] text-[14px] leading-[1.5] text-[#6b625b] w-[358px]" style={{ top: e.pTop + 6 }}>{e.p}</p>
     </section>
   );
 }
@@ -141,7 +141,7 @@ function Slideshow({ f }: { f: (typeof FAMILIES)[number] }) {
             <div className="absolute bg-white font-sans font-normal h-[112px] left-0 top-[386px] w-[390px]">
               <h3 className="absolute leading-[1.5] left-[16px] text-[18px] text-[#2b231f] top-[16px] whitespace-nowrap">{s.name}</h3>
               <p className="absolute leading-[1.4] left-[16px] text-[12px] text-[#6b625b] top-[41px] w-[168px]">{s.sub}</p>
-              <p className="absolute leading-[1.4] left-[200px] text-[12px] text-[#2b231f] top-[16px] whitespace-nowrap">{s.line}</p>
+              <p className="absolute fn-label left-[200px] text-[#2b231f] top-[19px] whitespace-nowrap">{s.line}</p>
               <div className="absolute left-[200px] top-[34px] w-[174px]"><NoteLines notes={s.notes} /></div>
             </div>
           </div>
