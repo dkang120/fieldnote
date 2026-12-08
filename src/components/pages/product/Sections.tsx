@@ -27,7 +27,7 @@ function Pause({ x, y }: { x: number; y: number }) {
 export function Video({ d }: { d: D }) {
   const [w, h] = d === "d" ? [1440, 811] : [390, 220];
   return (
-    <section className="bg-white relative overflow-clip" style={{ width: w, height: h }} aria-label="At the bench">
+    <section className="fn-bleed bg-white relative overflow-clip" style={{ width: w, height: h }} aria-label="At the bench">
       <img alt="Hands pouring Fig Study into a bottle on a kitchen scale, finished labeled bottles on the bench" src={asset(`${P}/video.webp`)} className="absolute inset-0 size-full object-cover" />
       {d === "d" ? <Pause x={700} y={385.5} /> : <Pause x={175} y={90} />}
     </section>
@@ -63,7 +63,7 @@ export function NotesTrio({ d }: { d: D }) {
   const [pw, ph, py] = dk ? [128, 168, 219] : [101, 132, 173];
   const [ly, iy] = dk ? [409.5, 443.9] : [323.8, 350.2];
   return (
-    <section className="bg-white relative" style={{ width: dk ? 1440 : 390, height: dk ? 617 : 486 }} aria-labelledby={`notes-${d}`}>
+    <section className="fn-bleed bg-white relative" style={{ width: dk ? 1440 : 390, height: dk ? 617 : 486 }} aria-labelledby={`notes-${d}`}>
       {dk ? (
         <h2 id={`notes-${d}`} className="absolute font-serif font-normal leading-[1.3] text-[20px] text-[#2b231f] whitespace-nowrap left-[511px] top-[80.4px]">GREEN WOODY FIG</h2>
       ) : (
@@ -91,7 +91,7 @@ export function Definition({ d, definition }: { d: D; definition: boolean }) {
   const off = definition ? 0 : dk ? 370 - 64 : 292 - 40; // move the collection block up when the definition is hidden
   const H = (dk ? 933 : 735) - off;
   return (
-    <section className="bg-white relative" style={{ width: dk ? 1440 : 390, height: H }}>
+    <section className="fn-bleed bg-white relative" style={{ width: dk ? 1440 : 390, height: H }}>
       {definition ? (
         dk ? (
           <>
@@ -158,7 +158,7 @@ export function Related({ d, p }: { d: D; p: ProductState }) {
   const tabCls = `absolute ${T12} whitespace-nowrap`;
   const tabs = dk ? { a: 588.5, b: 740.5, y: 34.8, ux: 589, uy: 48, uwA: 121, uwB: 113 } : { a: 63, b: 215, y: 23, ux: 63, uy: 41, uwA: 130, uwB: 117 };
   return (
-    <section className="bg-white relative" style={{ width: dk ? 1440 : 390, height: dk ? 532 : 472 }} aria-label="More scents">
+    <section className="fn-bleed bg-white relative" style={{ width: dk ? 1440 : 390, height: dk ? 532 : 472 }} aria-label="More scents">
       <div role="tablist" aria-label="More scents">
         <button type="button" role="tab" aria-selected={tab === "related"} onClick={() => setTab("related")} className={tabCls} style={{ left: tabs.a, top: tabs.y }}>RELATED PRODUCTS</button>
         <button type="button" role="tab" aria-selected={tab === "viewed"} onClick={() => setTab("viewed")} className={tabCls} style={{ left: tabs.b, top: tabs.y }}>RECENTLY VIEWED</button>

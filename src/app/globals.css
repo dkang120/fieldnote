@@ -20,6 +20,9 @@
   --zp: 1;
   --zt: 1;
   --zd: 1;
+  --gp: 0px;
+  --gt: 0px;
+  --gd: 0px;
 }
 
 @layer base {
@@ -47,6 +50,33 @@
   .no-t > .bp-t { display: none; }
 }
 @media (min-width: 1100px) { .bp-p, .bp-t { display: none; } }
+
+/* Full bleed: the frame is narrower than the window, so every full-width band (sections, header,
+   footer, full-width photos) extends its background or image into the side gutters. */
+.bp { --g: 0px; }
+.bp-p { --g: var(--gp); }
+.bp-t { --g: var(--gt); }
+.bp-d { --g: var(--gd); }
+:is(.bp-p [class~="w-[390px]"], .bp-t [class~="w-[768px]"], .bp-d [class~="w-[1440px]"], .bp .fn-bleed):not(img) { isolation: isolate; overflow-x: visible !important; overflow-y: clip !important; }
+:is(.bp-p [class~="w-[390px]"], .bp-t [class~="w-[768px]"], .bp-d [class~="w-[1440px]"], .bp .fn-bleed):not(img)::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(-1 * var(--g)); right: calc(-1 * var(--g));
+  background: inherit; border: inherit; border-left: 0; border-right: 0; pointer-events: none;
+}
+:is(.bp-p [class~="w-[390px]"], .bp-t [class~="w-[768px]"], .bp-d [class~="w-[1440px]"], .bp .fn-bleed):not(img):not(.absolute, .fixed, .sticky) { position: relative; }
+:is(.bp-p [class~="w-[390px]"], .bp-t [class~="w-[768px]"], .bp-d [class~="w-[1440px]"], .bp .fn-bleed) > img:is(.inset-0, [class~="w-[1440px]"], [class~="w-[768px]"], [class~="w-[390px]"]) {
+  left: calc(-1 * var(--g)) !important; right: auto !important; width: calc(100% + 2 * var(--g)) !important; max-width: none;
+}
+/* Edge photos in split rows: extend only the outer side. */
+.bp .fn-bleed-l { box-sizing: content-box; margin-left: calc(-1 * var(--g)); padding-left: var(--g); }
+.bp .fn-bleed-r { box-sizing: content-box; padding-right: var(--g); }
+.bp .fn-bleed > .fn-bleed-fill { left: calc(-1 * var(--g)) !important; width: calc(100% + 2 * var(--g)) !important; max-width: none; }
+.bp-d img[class~="w-[1440px]"] { width: calc(1440px + 2 * var(--g)) !important; }
+.bp-d .fixed[class~="w-[1440px]"] { left: var(--g); }
+/* Header and footer are flex rows, so they widen for real and keep their padding from the window edge. */
+.bp-d :is(header, footer)[class~="w-[1440px]"] { width: calc(1440px + 2 * var(--g)) !important; margin-inline: calc(-1 * var(--g)); }
+.bp-d :is(header, footer)[class~="w-[1440px]"]::before { content: none; }
+.bp-p :is(header, footer).fn-wide { width: calc(390px + 2 * var(--g)) !important; margin-inline: calc(-1 * var(--g)); }
+.bp-t :is(header, footer).fn-wide { width: calc(768px + 2 * var(--g)) !important; margin-inline: calc(-1 * var(--g)); }
 
 /* Overlays (drawers, sheets, modals) sit outside the page frames and pick their own frame. */
 .ov-p { zoom: var(--zp); }

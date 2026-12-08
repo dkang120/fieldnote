@@ -66,8 +66,8 @@ export function AboutDesktop() {
       <p className={`${LABEL} left-[1296.61px] top-[2132.85px]`}>YOU</p>
 
       <div className={`${RULE} top-[2162px] w-[1440px]`} />
-      <Photo src="/img/about/shell.webp" alt={ALT.shell} className="h-[540px] left-0 top-[2163px] w-[718px]" />
-      <Photo src="/img/about/wall.webp" alt={ALT.wall} className="h-[540px] left-[722px] top-[2163px] w-[718px]" />
+      <Photo src="/img/about/shell.webp" alt={ALT.shell} className="fn-bleed-l h-[540px] left-0 top-[2163px] w-[718px]" />
+      <Photo src="/img/about/wall.webp" alt={ALT.wall} className="fn-bleed-r h-[540px] left-[722px] top-[2163px] w-[718px]" />
     </div>
   );
 }

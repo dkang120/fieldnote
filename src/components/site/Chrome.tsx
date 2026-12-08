@@ -73,7 +73,7 @@ export function HeaderDesktop({ className = "" }: { className?: string }) {
 export function HeaderPhone({ width = 390, className = "" }: { width?: number; className?: string }) {
   const { setMenuOpen } = useUi();
   return (
-    <header className={`flex flex-col items-start z-30 ${className}`} style={{ width }}>
+    <header className={`fn-wide flex flex-col items-start z-30 ${className}`} style={{ width }}>
       <Announcement />
       <div className="bg-[#ece8e1] border-[#d1cdc4] border-b border-solid flex h-[64px] items-center justify-between overflow-clip px-[16px] relative shrink-0 w-full">
         <div className="flex items-center overflow-clip relative shrink-0 w-[80px]">
@@ -140,7 +140,7 @@ export function FooterDesktop() {
 /** Phone footer (390); `width` stretches it for the tablet frame, as the Figma tablet frames do. */
 export function FooterPhone({ width = 390 }: { width?: number }) {
   return (
-    <footer className="[word-break:break-word] bg-[#ece8e1] border-[#d1cdc4] border-solid border-t flex flex-col gap-[56px] items-start pb-[36px] pt-[64px] px-[16px] relative" style={{ width }}>
+    <footer className="fn-wide [word-break:break-word] bg-[#ece8e1] border-[#d1cdc4] border-solid border-t flex flex-col gap-[56px] items-start pb-[36px] pt-[64px] px-[16px] relative" style={{ width }}>
       <div className="flex font-sans font-normal gap-[40px] items-start justify-end leading-[1.5] overflow-clip relative shrink-0 text-[16px] w-full whitespace-nowrap">
         <Col title="Shop" items={SHOP} titleSize="text-[16px]" />
         <Col title="Learn" items={LEARN} titleSize="text-[16px]" email />

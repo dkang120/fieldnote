@@ -27,8 +27,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#2B231F", width: "device-width", initialScale: 1 };
 
 /* Sets the zoom for each breakpoint frame before first paint (see .bp-* in globals.css).
-   Frames scale with the window; the phone and tablet frames stop growing at 1.2× and center. */
-const SCALE = `(function(){var d=document.documentElement;function s(){var w=d.clientWidth||innerWidth;d.style.setProperty('--zp',Math.min(w/390,1.2));d.style.setProperty('--zt',Math.min(w/768,1.3));d.style.setProperty('--zd',Math.min(w/1440,1.4));}s();addEventListener('resize',s);})();`;
+   Desktop renders the 1440 design at 0.8× (scaling up only past 1800px, never above 1×) so the
+   storefront reads at a natural size; the frame stays centered and its full-width sections bleed
+   to the window edges (--gd/--gt are the side gutters in frame px). Phone frames stop at 1.2×. */
+const SCALE = `(function(){var d=document.documentElement;function s(){var w=d.clientWidth||innerWidth,zp=Math.min(w/390,1.2),zt=Math.min(w/768,Math.max(.9,w/900),1.1),zd=Math.min(w/1440,Math.max(.8,w/1800),1);d.style.setProperty('--zp',zp);d.style.setProperty('--gp',Math.max(0,(w/zp-390)/2)+'px');d.style.setProperty('--zt',zt);d.style.setProperty('--zd',zd);d.style.setProperty('--gt',Math.max(0,(w/zt-768)/2)+'px');d.style.setProperty('--gd',Math.max(0,(w/zd-1440)/2)+'px');}s();addEventListener('resize',s);})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

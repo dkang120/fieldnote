@@ -7,7 +7,7 @@ export function HowDesktop() {
   return (
     <div className="w-[1440px]">
       {/* Intro 170:1697 */}
-      <section className="[word-break:break-word] bg-[#ece8e1] flex flex-col gap-[40px] items-start px-[80px] py-[120px] w-full">
+      <section className="fn-bleed [word-break:break-word] bg-[#ece8e1] flex flex-col gap-[40px] items-start px-[80px] py-[120px] w-full">
         <p className={T.monoLabel}>{INTRO.eyebrow}</p>
         <h1 className="font-serif font-normal leading-none text-[56px] text-[#2b231f] tracking-[-0.56px] w-[900px]">{INTRO.title}</h1>
         <p className="font-sans font-normal leading-[1.5] text-[18px] text-[#6b625b] w-[640px]">{INTRO.lede}</p>
@@ -15,7 +15,7 @@ export function HowDesktop() {
       </section>
 
       {/* Bench 170:1702 */}
-      <section className="bg-[#f7f4f0] px-[80px] py-[120px] w-full">
+      <section className="fn-bleed bg-[#f7f4f0] px-[80px] py-[120px] w-full">
         <div className="flex gap-[80px] items-start w-full">
           <div className="h-[720px] relative shrink-0 w-[600px]">
             <img alt="Hands setting a black cap on a freshly filled bottle on a wooden bench" className="absolute inset-0 object-cover size-full" src={asset("/img/how/bench-d.webp")} />
@@ -36,12 +36,12 @@ export function HowDesktop() {
       </section>
 
       {/* Video/Bench 170:1731 (a still in the design) */}
-      <div className="h-[640px] relative w-full">
+      <div className="fn-bleed h-[640px] relative w-full">
         <img alt="Pouring fragrance into a bottle on a scale at the bench" className="absolute inset-0 object-cover size-full" src={asset("/img/how/video-d.webp")} />
       </div>
 
       {/* What's printed 177:2345 */}
-      <section className="bg-[#f7f4f0] h-[1000px] relative w-full">
+      <section className="fn-bleed bg-[#f7f4f0] h-[1000px] relative w-full">
         <div className="absolute flex flex-col items-start left-[80px] top-[178px] w-[520px]">
           <p className={`[word-break:break-word] ${T.eyebrow}`}>What&apos;s printed</p>
           <div className="h-[24px] shrink-0" />
@@ -78,7 +78,7 @@ export function HowDesktop() {
       </section>
 
       {/* Shipping & fill times 177:2405 */}
-      <section id="shipping" data-anchor="shipping" className="bg-[#ece8e1] h-[593px] relative w-full scroll-mt-[20px]">
+      <section id="shipping" data-anchor="shipping" className="fn-bleed bg-[#ece8e1] h-[593px] relative w-full scroll-mt-[20px]">
         <div className="absolute flex flex-col items-center left-[320px] top-[120px] w-[800px]">
           <p className={`[word-break:break-word] text-center ${T.eyebrow}`}>Shipping and fill times</p>
           <div className="h-[24px] shrink-0" />
@@ -98,7 +98,7 @@ export function HowDesktop() {
       </section>
 
       {/* Questions 177:2423 */}
-      <section className="bg-[#f7f4f0] flex gap-[200px] items-start pb-[160px] pt-[140px] px-[80px] w-full">
+      <section className="fn-bleed bg-[#f7f4f0] flex gap-[200px] items-start pb-[160px] pt-[140px] px-[80px] w-full">
         <div className="flex flex-col items-start shrink-0 w-[440px]">
           <p className={`[word-break:break-word] ${T.eyebrow}`}>Questions</p>
           <div className="h-[24px] shrink-0" />

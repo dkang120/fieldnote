@@ -32,9 +32,9 @@ export function Newsletter({ device }: { device: Device }) {
   }
 
   return (
-    <section className="bg-[#2b231f] overflow-clip relative" style={{ width: g.w, height: g.h }}>
-      <img alt="" loading="lazy" decoding="async" src={asset(g.img)} className="absolute left-0 top-0 max-w-none object-cover" style={{ width: g.w, height: g.h }} />
-      <div className="absolute left-0 top-0" style={{ width: g.w, height: g.h, backgroundImage: g.scrim }} />
+    <section className="fn-bleed bg-[#2b231f] overflow-clip relative" style={{ width: g.w, height: g.h }}>
+      <img alt="" loading="lazy" decoding="async" src={asset(g.img)} className="fn-bleed-fill absolute left-0 top-0 max-w-none object-cover" style={{ width: g.w, height: g.h }} />
+      <div className="fn-bleed-fill absolute left-0 top-0" style={{ width: g.w, height: g.h, backgroundImage: g.scrim }} />
       <p className={`absolute leading-[16px] text-[12px] tracking-[1.6px] uppercase whitespace-nowrap ${mono}`} style={{ left: g.x, top: g.eyebrowY }}>
         Letters from the bench
       </p>
