@@ -1,7 +1,8 @@
-/* Home: the full-bleed hero from Figma (desktop 8:19, phone 103:2033), then the rest of the page in the
-   About page's editorial language: spaced mono labels, centered serif lines, two columns of copy, pill
+/* Home: the full-bleed hero from Figma (desktop 8:19, phone 103:2033), the original Intro and Mood art, then the rest
+   of the page in the About page's editorial language: spaced mono labels, centered serif lines, two columns of copy, pill
    buttons, thin ink rules. Desktop 1440 and phone 390 frames (the phone frame also covers tablet). */
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { asset } from "@/lib/site";
 import { Plus } from "@/components/icons";
 import { HeaderDesktop } from "@/components/site/Chrome";
@@ -11,6 +12,10 @@ const INK = "text-[#2b231f]";
 const SERIF = `absolute font-serif font-normal whitespace-nowrap ${INK}`;
 const LABEL = `absolute fn-label whitespace-nowrap ${INK}`;
 const RULE = "absolute bg-[#2b231f] h-px left-0";
+function Abs({ x, y, w, className = "", children }: { x: number; y: number; w?: number; className?: string; children: ReactNode }) {
+  return <div className={`absolute ${className}`} style={{ left: x, top: y, width: w }}>{children}</div>;
+}
+
 /* Outlined pills, as on About */
 const PILL = "absolute flex items-center justify-center rounded-[999px] border border-solid border-[#2b231f] transition-colors duration-200 group";
 const PILL_OUT = `${PILL} hover:bg-[#2b231f]`;
@@ -28,7 +33,7 @@ function Img({ src, className = "", alt = "", eager = false }: { src: string; cl
 
 const ALT = {
   discovery: "The six house scents in 2 ml Discovery vials on a stone slab",
-  bottle: "An amber Fieldnote bottle on a block of stone, lit from above",
+  label: "Example label: Fig Study, made for Avery M., Los Angeles, CA, on a frosted bottle",
 };
 
 const P1 =
@@ -112,6 +117,38 @@ export function HomeDesktop() {
         </div>
       </section>
 
+      {/* Intro 30:1692 */}
+      <section className="[&_:is(p,h1,h2,span)]:translate-y-px relative bg-[#ece8e1] h-[655px] w-[1440px] overflow-clip">
+        <Img src="intro-light.webp" className="left-[28px] top-[67px] w-[400px] h-[520px]" />
+        <Img src="intro-dark.webp" className="left-[434px] top-[67px] w-[370px] h-[520px]" />
+        <div className="absolute left-[955.5px] top-[239.5px] w-[265px] flex flex-col items-center font-sans font-normal leading-[1.4] text-[12px] text-[#2b231f] text-center whitespace-nowrap">
+          <h2 className="font-normal !translate-y-0">The Fieldnote process</h2>
+          <p className="mt-[30px]">
+            Fieldnote is scent made the day you order it.<br />
+            Nothing sits on a shelf — every bottle is blended,<br />
+            fresh-filled, and labeled with your name by hand.<br />
+            Small batch, unhurried, and made to be yours<br />
+            from the first spray to the last.
+          </p>
+          <Link href="/build/" className="mt-[40px] link-hover translate-y-px">Explore</Link>
+        </div>
+      </section>
+
+      {/* Mood 43:1616 */}
+      <section className="[&_:is(p,h1,h2,span)]:translate-y-px relative bg-[#2b231f] h-[1520px] w-[1440px] overflow-clip">
+        <Img src="mood-skin-d.webp" className="left-0 top-0 w-[1440px] h-[760px]" />
+        <Img src="mood-product-d.webp" className="left-0 top-[760px] w-[1440px] h-[760px]" />
+        {[
+          { x: 48, t: ["Worn", "Personal", "Intimate", "Unhurried"] },
+          { x: 288, t: ["Skin", "Amber glass", "Morning light", "Printed labels"] },
+          { x: 558, t: ["Mood:", "Grounded", "Warm", "Yours"] },
+        ].map((c) => (
+          <Abs key={c.x} x={c.x} y={810} className="font-sans font-normal leading-[1.5] text-[14px] text-[#f4f0e8] whitespace-nowrap [&_p]:!translate-y-0">
+            {c.t.map((l) => <p key={l}>{l}</p>)}
+          </Abs>
+        ))}
+      </section>
+
       {/* Below the hero: About-style editorial */}
       <section className="bg-[#f7f4f0] h-[1950px] relative w-[1440px]">
         <p className={`${LABEL} left-[92px] top-[28px]`}>NAME</p>
@@ -140,7 +177,7 @@ export function HomeDesktop() {
 
         <div className={`${RULE} top-[1409px] w-[1440px]`} />
         <SplitLink href="/discovery/" src="discovery.webp" alt={ALT.discovery} caption="The Discovery Set · $22" className="fn-bleed-l h-[540px] left-0 top-[1410px] w-[718px]" />
-        <SplitLink href="/scents/" src="intro-dark.webp" alt={ALT.bottle} caption="House scents · From $78" className="fn-bleed-r h-[540px] left-[722px] top-[1410px] w-[718px]" />
+        <SplitLink href="/build/" src="label-d.webp" alt={ALT.label} caption="Make your label" className="fn-bleed-r h-[540px] left-[722px] top-[1410px] w-[718px]" />
       </section>
     </div>
   );
@@ -168,6 +205,33 @@ export function HomePhone() {
         <Link href="/build/" className="absolute left-[143px] top-[620px] h-[44px] flex items-center link-hover">
           <span className="font-sans font-normal leading-[1.5] text-[16px] text-[#ede6d6] whitespace-nowrap">Make your label</span>
         </Link>
+      </section>
+
+      {/* Intro 103:2046 */}
+      <section className="[&_:is(p,h1,h2,span)]:translate-y-px relative bg-[#ece8e1] h-[1366px] w-[390px] overflow-clip">
+        <Img src="intro-light.webp" className="left-[16px] top-[64px] w-[358px] h-[466px]" />
+        <Img src="intro-dark.webp" className="left-[16px] top-[536px] w-[358px] h-[466px]" />
+        <h2 className="absolute left-0 top-[1062px] w-[390px] text-center font-sans font-normal leading-[1.4] text-[12px] text-[#2b231f]">The Fieldnote process</h2>
+        <p className="absolute left-[16px] top-[1137px] w-[358px] text-center font-sans font-normal leading-[1.5] text-[14px] text-[#2b231f] !translate-y-0">
+          Fieldnote is scent made the day you order it. Nothing sits on a shelf — every bottle is blended, fresh-filled, and labeled with your name by hand. Small batch, unhurried, and made to be yours from the first spray to the last.
+        </p>
+        <Link href="/build/" className="absolute left-[174.5px] top-[1289px] font-sans font-normal leading-[1.4] text-[12px] text-[#2b231f] link-hover translate-y-px">Explore</Link>
+      </section>
+
+      {/* Mood 103:2055 */}
+      <section className="[&_:is(p,h1,h2,span)]:translate-y-px relative bg-[#2b231f] h-[1040px] w-[390px] overflow-clip">
+        <Img src="mood-skin.webp" className="left-0 top-0 w-[390px] h-[520px]" />
+        <Img src="mood-product.webp" className="left-0 top-[520px] w-[390px] h-[520px]" />
+        <div className="absolute left-0 top-[520px] w-[390px] h-[260px] bg-[linear-gradient(180deg,rgba(43,35,31,0.55)_0%,rgba(43,35,31,0)_100%)]" />
+        {[
+          { y: 552, t: ["Worn", "Personal", "Intimate", "Unhurried"] },
+          { y: 652, t: ["Skin", "Amber glass", "Morning light", "Printed labels"] },
+          { y: 752, t: ["Mood:", "Grounded", "Warm", "Yours"] },
+        ].map((c) => (
+          <Abs key={c.y} x={16} y={c.y} className="font-sans font-normal leading-[1.5] text-[14px] text-[#f4f0e8] whitespace-nowrap [&_p]:!translate-y-0">
+            {c.t.map((l) => <p key={l}>{l}</p>)}
+          </Abs>
+        ))}
       </section>
 
       {/* Below the hero: About-style editorial */}
@@ -198,7 +262,7 @@ export function HomePhone() {
 
         <div className={`${RULE} top-[1358px] w-[390px]`} />
         <SplitLink href="/discovery/" src="discovery.webp" alt={ALT.discovery} caption="The Discovery Set · $22" className="left-0 h-[390px] top-[1359px] w-[390px]" />
-        <SplitLink href="/scents/" src="intro-dark.webp" alt={ALT.bottle} caption="House scents · From $78" className="left-0 h-[428px] top-[1752px] w-[390px]" />
+        <SplitLink href="/build/" src="label-p.webp" alt={ALT.label} caption="Make your label" className="left-0 h-[428px] top-[1752px] w-[390px]" />
       </section>
     </>
   );

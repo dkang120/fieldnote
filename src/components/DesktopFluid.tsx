@@ -178,7 +178,8 @@ function push(box: HTMLElement, kids: Kid[], h0: number, zd: number, nested = fa
     }
     for (const b of row) {
       b.dy = dy;
-      if (b.d.w < WIDE) { bottom0 = Math.max(bottom0, b.d.t + b.d.h); bottom1 = Math.max(bottom1, b.d.t + b.n!.h + b.dy); }
+      // full-width pieces count too, so a band only grows when text pushes past its lowest content
+      bottom0 = Math.max(bottom0, b.d.t + b.d.h); bottom1 = Math.max(bottom1, b.d.t + b.n!.h + b.dy);
     }
     i = j;
   }
