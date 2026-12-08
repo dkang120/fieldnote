@@ -52,7 +52,7 @@ function Main({ reserveRef }: { reserveRef: React.RefObject<HTMLDivElement> }) {
         <div role="tablist" aria-label="Product details" className="absolute left-0 top-[964px] h-[19px] w-[390px]">
           {TABS.map((t) => (
             <button key={t} role="tab" type="button" aria-selected={tab === t} onClick={() => setTab(t)}
-              className="absolute top-0 font-sans font-normal leading-[1.4] text-[12px] text-[#2b231f] whitespace-nowrap uppercase" style={{ left: TAB_POS[t].left }}>
+              className="absolute top-0 font-sans font-normal leading-[1.4] text-[12px] text-[#2b231f] whitespace-nowrap" style={{ left: TAB_POS[t].left }}>
               {t}
             </button>
           ))}

@@ -153,8 +153,8 @@ export function QtySelect({ value, onChange, className, textClass, chevronClass 
 /* ---------- copy ---------- */
 export const DESCRIPTION = [
   "Try every Fieldnote house scent before you commit. Six scents in 2ml vials, so you can wear each one for a full day on your own time — in class, at work, out at night.",
-  "Each vial is filled from the same small batches we use for full bottles, so what you test is exactly what you'll get.",
-  "When you've found the one, your $22 goes toward your first full bottle — mixed to order with your name on the label.",
+  "Each vial is filled from the same small batches we use for full bottles, so what you test is exactly what you’ll get.",
+  "When you’ve found the one, your $22 goes toward your first full bottle — mixed to order with your name on the label.",
 ];
 export const HOW_TO_USE = ["One vial per day → six days, six scents", "Find your favorite → order the full bottle", "$22 credit → applied at checkout"];
 export const INCLUDES_D = ["6 house scent vials (2ml each)", "1 printed scent guide with notes for each", "1 code for $22 off your first full bottle"];

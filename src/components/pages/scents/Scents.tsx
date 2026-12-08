@@ -236,7 +236,7 @@ function Desktop({ s }: { s: State }) {
       </div>
       <section className="h-[675px] relative shrink-0 w-[1440px] overflow-hidden">
         <Img src="/img/scents/bench-d.webp" alt={BENCH_ALT} />
-        <h2 className={`absolute font-serif font-normal leading-[1.2] left-[32px] text-[32px] top-[545px] whitespace-nowrap ${WHITE}`}>FILLED TO ORDER</h2>
+        <h2 className={`absolute font-serif font-normal leading-[1.2] left-[32px] text-[32px] top-[545px] whitespace-nowrap ${WHITE}`}>Filled to order</h2>
         <p className={`absolute font-sans font-normal leading-[1.5] left-[32px] text-[14px] top-[602px] w-[656px] ${WHITE}`}>{BODY}</p>
       </section>
       <section className="bg-[#ece8e1] h-[220px] relative shrink-0 w-[1440px]">
@@ -262,7 +262,7 @@ function Tablet({ s }: { s: State }) {
       <section className="h-[560px] relative shrink-0 w-[768px] overflow-hidden">
         <Img src="/img/scents/hero-t.webp" alt={HERO_ALT} eager />
         <div className="absolute h-[320px] left-0 top-[240px] w-[768px]" style={{ backgroundImage: SCRIM }} />
-        <h1 className={`absolute font-serif font-normal leading-[1.05] left-[32px] text-[36px] top-[402px] tracking-[-0.36px] whitespace-nowrap ${cream}`}>Scents</h1>
+        <h1 className={`absolute font-serif font-normal leading-[1.05] left-[32px] text-[32px] top-[402px] tracking-[-0.36px] whitespace-nowrap ${cream}`}>Scents</h1>
         <p className={`absolute font-sans font-normal leading-[1.5] left-[32px] text-[16px] top-[452px] w-[704px] ${cream}`}>Six eaux de parfum, built to be worn every day.</p>
         <p className={`absolute font-sans font-normal leading-[1.5] left-[32px] text-[16px] top-[488px] w-[704px] ${cream}`}>Mixed after you order. Labeled with your name.</p>
       </section>

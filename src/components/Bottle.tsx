@@ -54,7 +54,7 @@ export function Bottle({ title, no, tint, name = "", city = "", date = null, siz
         <ellipse rx="61.5" ry="77.5" fill={LABEL} stroke={INK} strokeWidth="1" />
         <ellipse rx="56.75" ry="72.75" fill="none" stroke={INK} strokeWidth=".5" />
         <rect x="-30" y="8" width="60" height=".5" />
-        <text y="-44" dx="1.1" textAnchor="middle" fontFamily="Figtree, sans-serif" fontSize="7.5" letterSpacing="2.2">FIELDNOTE</text>
+        <text y="-44" dx="1.1" textAnchor="middle" fontFamily="Figtree Variable, Figtree, sans-serif" fontSize="7.5" letterSpacing="2.2">FIELDNOTE</text>
         <text y="-22.11" textAnchor="middle" fontFamily="Instrument Serif, serif" fontSize="11" fill={MUTED}>
           {no === "C" ? "Custom" : `No. ${no}`}
         </text>

@@ -40,7 +40,7 @@ export function HowDesktop() {
         <img alt="Pouring fragrance into a bottle on a scale at the bench" className="absolute inset-0 object-cover size-full" src={asset("/img/how/video-d.webp")} />
       </div>
 
-      {/* What's printed 177:2345 */}
+      {/* What’s printed 177:2345 */}
       <section className="fn-bleed bg-[#f7f4f0] h-[1000px] relative w-full">
         <div className="absolute flex flex-col items-start left-[80px] top-[178px] w-[520px]">
           <p className={`[word-break:break-word] ${T.eyebrow}`}>What&apos;s printed</p>
@@ -61,7 +61,7 @@ export function HowDesktop() {
                   <span className={T.eyebrow}>{l.no}</span>
                 </div>
                 <div className="flex flex-col gap-[4px] items-start whitespace-nowrap">
-                  <h3 className="font-serif font-normal leading-[29px] text-[22px] text-[#2b231f]">{l.title}</h3>
+                  <h3 className="font-serif font-normal leading-[29px] text-[24px] text-[#2b231f]">{l.title}</h3>
                   <p className="font-sans font-normal leading-[1.5] text-[14px] text-[#6b625b]">{l.body}</p>
                 </div>
               </li>
@@ -90,7 +90,7 @@ export function HowDesktop() {
         <ul className="[word-break:break-word] absolute flex gap-[48px] items-start left-[80px] top-[356px]">
           {FACTS.map((f) => (
             <li key={f.title} className="flex flex-col gap-[12px] items-start shrink-0 w-[284px]">
-              <h3 className="font-serif font-normal italic leading-[41px] text-[34px] text-[#2b231f] whitespace-nowrap">{f.title}</h3>
+              <h3 className="font-serif font-normal italic leading-[39px] text-[32px] text-[#2b231f] whitespace-nowrap">{f.title}</h3>
               <p className="font-sans font-normal leading-[22px] text-[14px] text-[#6b625b] w-[250px]">{f.body}</p>
             </li>
           ))}
@@ -115,7 +115,7 @@ export function HowDesktop() {
         <div className="[word-break:break-word] flex flex-col gap-[48px] items-start min-h-[688px] w-[640px]">
           {FAQ.map(([q, a]) => (
             <details key={q} open className="w-[640px]">
-              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden font-serif font-normal leading-[30px] text-[26px] text-[#2b231f] w-[600px]">
+              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden font-serif font-normal leading-[30px] text-[24px] text-[#2b231f] w-[600px]">
                 <h3 className="font-normal">{q}</h3>
               </summary>
               <p className="font-sans font-normal leading-[26px] mt-[12px] text-[16px] text-[#6b625b] w-[560px]">{a}</p>

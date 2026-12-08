@@ -10,7 +10,7 @@ export function HowPhone() {
       {/* Intro 170:1852 */}
       <section className="[word-break:break-word] bg-[#ece8e1] flex flex-col gap-[24px] items-start px-[16px] py-[56px] w-full">
         <p className={T.monoLabel}>{INTRO.eyebrow}</p>
-        <h1 className="font-serif font-normal leading-[38px] text-[36px] text-[#2b231f] tracking-[-0.36px] w-[358px]">{INTRO.title}</h1>
+        <h1 className="font-serif font-normal leading-[34px] text-[32px] text-[#2b231f] tracking-[-0.36px] w-[358px]">{INTRO.title}</h1>
         <p className="font-sans font-normal leading-[1.5] text-[18px] text-[#6b625b] w-[358px]">{INTRO.lede}</p>
         <p className="font-sans font-normal leading-[1.5] text-[14px] text-[#2b231f] w-[358px]">{INTRO.note}</p>
       </section>
@@ -41,11 +41,11 @@ export function HowPhone() {
         <img alt="Pouring fragrance into a bottle on a scale at the bench" className="absolute inset-0 object-cover size-full" src={asset("/img/how/video-p.webp")} />
       </div>
 
-      {/* What's printed 177:2515 */}
+      {/* What’s printed 177:2515 */}
       <section className="bg-[#f7f4f0] flex flex-col items-start pb-[88px] pt-[72px] px-[16px] w-full">
         <p className={`[word-break:break-word] ${T.eyebrow}`}>What&apos;s printed</p>
         <div className="h-[16px] shrink-0" />
-        <h2 className="font-serif font-normal text-[36px] text-[#2b231f] tracking-[-0.36px] whitespace-nowrap">
+        <h2 className="font-serif font-normal text-[32px] text-[#2b231f] tracking-[-0.36px] whitespace-nowrap">
           <span className="block leading-[37px]">Five lines,</span>
           <span className="block italic leading-[37px]">written for one person.</span>
         </h2>
@@ -100,7 +100,7 @@ export function HowPhone() {
       <section className="bg-[#f7f4f0] flex flex-col items-start pb-[88px] pt-[72px] px-[16px] w-full">
         <p className={`[word-break:break-word] ${T.eyebrow}`}>Questions</p>
         <div className="h-[16px] shrink-0" />
-        <h2 className="font-serif font-normal text-[36px] text-[#2b231f] tracking-[-0.36px] whitespace-nowrap">
+        <h2 className="font-serif font-normal text-[32px] text-[#2b231f] tracking-[-0.36px] whitespace-nowrap">
           <span className="block leading-[37px]">A few things</span>
           <span className="block italic leading-[37px]">people ask.</span>
         </h2>
@@ -108,7 +108,7 @@ export function HowPhone() {
         {FAQ.map(([q, a]) => (
           <Fragment key={q}>
             <details open className="[word-break:break-word] w-[358px]">
-              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden font-serif font-normal leading-[26px] text-[22px] text-[#2b231f] w-[358px]">
+              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden font-serif font-normal leading-[26px] text-[20px] text-[#2b231f] w-[358px]">
                 <h3 className="font-normal">{q}</h3>
               </summary>
               <p className="font-sans font-normal leading-[22px] mt-[10px] text-[14px] text-[#6b625b] w-[358px]">{a}</p>

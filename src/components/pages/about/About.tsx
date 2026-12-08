@@ -1,5 +1,5 @@
 /* About page, built from Figma frames 75:1766 (desktop 1440) and 103:2187 (phone 390).
-   Positions are the frame's px values with the 101px header taken off the top. */
+   Positions are the frame’s px values with the 101px header taken off the top. */
 import Link from "next/link";
 import { asset } from "@/lib/site";
 
@@ -12,15 +12,15 @@ const BTN_TEXT = `font-sans font-normal leading-[1.5] text-[16px] whitespace-now
 const RULE = "absolute bg-[#2b231f] h-px left-0";
 
 const P1 =
-  "Fieldnote started with a simple frustration: cologne that sits in a warehouse for months before it ever reaches you, in a bottle that looks like everyone else's. I wanted something fresher, and something that actually felt like mine.";
+  "Fieldnote started with a simple frustration: cologne that sits in a warehouse for months before it ever reaches you, in a bottle that looks like everyone else’s. I wanted something fresher, and something that actually felt like mine.";
 const P2 =
   "So every bottle is mixed at our bench after you order, filled by hand, and labeled with your name, your city and the day it was made. Six house scents, made in small batches, for people who would rather smell like themselves.";
 
-function Photo({ src, alt, className }: { src: string; alt: string; className: string }) {
+function Photo({ src, alt, className, eager = false }: { src: string; alt: string; className: string; eager?: boolean }) {
   return (
     <div className={`absolute overflow-hidden ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt={alt} src={asset(src)} loading="lazy" decoding="async" className="absolute inset-0 max-w-none object-cover size-full" />
+      <img alt={alt} src={asset(src)} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" className="absolute inset-0 max-w-none object-cover size-full" />
     </div>
   );
 }
@@ -39,7 +39,7 @@ export function AboutDesktop() {
         <span className={`${SERIF} -translate-x-1/2 leading-[1.1] left-[720px] text-[48px] top-[46.4px]`}>Mixed by hand,</span>
         <span className={`${SERIF} -translate-x-1/2 italic leading-[1.1] left-[720px] text-[48px] top-[587.87px]`}>named for you.</span>
       </h1>
-      <Photo src="/img/about/hero.webp" alt={ALT.hero} className="h-[370px] left-[572px] top-[163px] w-[296px]" />
+      <Photo src="/img/about/hero.webp" alt={ALT.hero} className="h-[370px] left-[572px] top-[163px] w-[296px]" eager />
 
       <div className={`${RULE} top-[699px] w-[1440px]`} />
       <Photo src="/img/about/band.webp" alt={ALT.band} className="h-[647px] left-0 top-[700px] w-[1440px]" />
@@ -79,7 +79,7 @@ export function AboutPhone() {
         <span className={`${SERIF} -translate-x-1/2 leading-[1.25] left-[195px] text-[28px] top-[22px]`}>Mixed by hand,</span>
         <span className={`${SERIF} -translate-x-1/2 italic leading-[1.25] left-[195px] text-[28px] top-[436px]`}>named for you.</span>
       </h1>
-      <Photo src="/img/about/hero.webp" alt={ALT.hero} className="h-[330px] left-[65px] top-[86px] w-[260px]" />
+      <Photo src="/img/about/hero.webp" alt={ALT.hero} className="h-[330px] left-[65px] top-[86px] w-[260px]" eager />
 
       <div className={`${RULE} top-[510px] w-[390px]`} />
       <Photo src="/img/about/band.webp" alt={ALT.band} className="h-[260px] left-0 top-[511px] w-[390px]" />

@@ -173,7 +173,7 @@ export function validateFormula(f: Formula): string[] {
   const a = ACCORDS[f.accord];
   if (!a) errors.push("Choose a base.");
   if (f.modifiers.length > MAX_MODIFIERS) errors.push(`Pick up to ${MAX_MODIFIERS} notes.`);
-  for (const m of f.modifiers) if (!a?.pairs.includes(m)) errors.push(`${MODIFIERS[m].name} isn't tested with ${a?.name}.`);
+  for (const m of f.modifiers) if (!a?.pairs.includes(m)) errors.push(`${MODIFIERS[m].name} isn’t tested with ${a?.name}.`);
   if (new Set(f.modifiers).size !== f.modifiers.length) errors.push("Each note can be added once.");
   if (Math.abs(f.warmth) > 2) errors.push("Warmth must be between -2 and +2.");
   return errors;

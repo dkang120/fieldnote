@@ -1,7 +1,7 @@
 /* Fieldnote service worker — lets the installed app open fast and keep working on a bad connection.
    Pages: network first, cached copy if offline. Hashed build files, images, fonts: cache first.
    Bump VERSION to drop old caches. */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `fieldnote-pages-${VERSION}`;
 const ASSETS = `fieldnote-assets-${VERSION}`;
 const SCOPE = new URL(self.registration.scope).pathname; // "/" on Vercel, "/fieldnote/" on Pages

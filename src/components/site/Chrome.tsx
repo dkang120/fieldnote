@@ -10,7 +10,7 @@ import { Bag } from "@/components/icons";
 const NAV = [
   { href: "/scents/", label: "Scents" },
   { href: "/discovery/", label: "Discovery Set" },
-  { href: "/how-its-made/", label: "How it's made" },
+  { href: "/how-its-made/", label: "How it’s made" },
   { href: "/about/", label: "About" },
 ];
 
@@ -96,7 +96,7 @@ const SHOP = [
   { href: "/discovery/", label: "Discovery Set" },
 ];
 const LEARN = [
-  { href: "/how-its-made/", label: "How it's made" },
+  { href: "/how-its-made/", label: "How it’s made" },
   { href: "/about/", label: "About" },
   { href: "/how-its-made/#shipping", label: "Shipping and fill times" },
 ];

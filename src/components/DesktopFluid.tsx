@@ -122,7 +122,8 @@ function run() {
         // left-aligned stacks (same design left edge) move together, by the centre of their union
         const stacks = new Map<number, Kid[]>();
         for (const kd of kids) {
-          if (tiled.has(kd)) kd.dx = (bw - 1440) / 2; // product grids stay one centred block
+          if (kd.el.matches(".fn-bleed-l, .fn-bleed-r")) { kd.dx = kd.d.l * (k - 1); kd.width = kd.d.w * k; } // edge-to-edge photo pairs stretch
+          else if (tiled.has(kd)) kd.dx = (bw - 1440) / 2; // product grids stay one centred block
           else if (kd.d.w >= WIDE) { kd.dx = kd.d.l * (k - 1); kd.width = kd.d.w * k; }
           else {
             let key = Math.round(kd.d.l);

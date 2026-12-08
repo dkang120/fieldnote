@@ -65,9 +65,9 @@ export function NotesTrio({ d }: { d: D }) {
   return (
     <section className="fn-bleed bg-white relative" style={{ width: dk ? 1440 : 390, height: dk ? 617 : 486 }} aria-labelledby={`notes-${d}`}>
       {dk ? (
-        <h2 id={`notes-${d}`} className="absolute font-serif font-normal leading-[1.3] text-[20px] text-[#2b231f] whitespace-nowrap left-[511px] top-[80.4px]">GREEN WOODY FIG</h2>
+        <h2 id={`notes-${d}`} className="absolute fn-label text-[#2b231f] whitespace-nowrap left-[511px] top-[84px]">Green woody fig</h2>
       ) : (
-        <h2 id={`notes-${d}`} className="absolute font-sans font-normal leading-[1.5] text-[16px] text-[#2b231f] whitespace-nowrap left-[31px] top-[63.6px]">GREEN WOODY FIG</h2>
+        <h2 id={`notes-${d}`} className="absolute fn-label text-[#2b231f] whitespace-nowrap left-[31px] top-[66px]">Green woody fig</h2>
       )}
       <div className="absolute bg-[#6b625b] h-px" style={dk ? { left: 716, top: 96, width: 213 } : { left: 196, top: 73, width: 164 }} />
       <p className={`absolute font-sans font-normal leading-[1.5] text-[#2b231f] whitespace-nowrap ${dk ? "text-[18px] left-[509.8px] top-[111.7px]" : "text-[14px] left-[30px] top-[87.7px]"}`}>Green &amp; Milky</p>
@@ -95,7 +95,7 @@ export function Definition({ d, definition }: { d: D; definition: boolean }) {
       {definition ? (
         dk ? (
           <>
-            <p className="absolute font-serif font-normal leading-[1.2] text-[32px] text-[#2b231f] whitespace-nowrap left-[639.5px] top-[37.9px]">FIG STUDY</p>
+            <p className="absolute font-serif font-normal leading-[1.2] text-[32px] text-[#2b231f] whitespace-nowrap left-[639.5px] top-[37.9px]">Fig Study</p>
             <p className="absolute font-sans font-normal leading-[1.5] text-[18px] text-[#6b625b] whitespace-pre left-[645.9px] top-[98.7px]">No. 02  /fig ˈstədē/</p>
             <div className="absolute bg-[#6b625b] h-[2px] left-[565px] top-[138px] w-[310px]" />
             <p className="absolute font-sans font-normal leading-[1.5] text-[16px] text-[#2b231f] whitespace-nowrap left-[598px] top-[173.8px]">noun</p>
@@ -103,7 +103,7 @@ export function Definition({ d, definition }: { d: D; definition: boolean }) {
           </>
         ) : (
           <>
-            <p className="absolute font-serif font-normal leading-[1.25] text-[24px] text-[#2b231f] whitespace-nowrap left-[133.6px] top-[29.2px]">FIG STUDY</p>
+            <p className="absolute font-serif font-normal leading-[1.25] text-[24px] text-[#2b231f] whitespace-nowrap left-[133.6px] top-[29.2px]">Fig Study</p>
             <p className="absolute font-sans font-normal leading-[1.5] text-[14px] text-[#6b625b] whitespace-pre left-[138.3px] top-[76.7px]">No. 02  /fig ˈstədē/</p>
             <div className="absolute bg-[#6b625b] h-[2px] left-[73px] top-[108px] w-[244px]" />
             <p className="absolute font-sans font-normal leading-[1.5] text-[14px] text-[#2b231f] whitespace-nowrap left-[99px] top-[138.2px]">noun</p>
@@ -160,8 +160,8 @@ export function Related({ d, p }: { d: D; p: ProductState }) {
   return (
     <section className="fn-bleed bg-white relative" style={{ width: dk ? 1440 : 390, height: dk ? 532 : 472 }} aria-label="More scents">
       <div role="tablist" aria-label="More scents">
-        <button type="button" role="tab" aria-selected={tab === "related"} onClick={() => setTab("related")} className={tabCls} style={{ left: tabs.a, top: tabs.y }}>RELATED PRODUCTS</button>
-        <button type="button" role="tab" aria-selected={tab === "viewed"} onClick={() => setTab("viewed")} className={tabCls} style={{ left: tabs.b, top: tabs.y }}>RECENTLY VIEWED</button>
+        <button type="button" role="tab" aria-selected={tab === "related"} onClick={() => setTab("related")} className={tabCls} style={{ left: tabs.a, top: tabs.y }}>Related products</button>
+        <button type="button" role="tab" aria-selected={tab === "viewed"} onClick={() => setTab("viewed")} className={tabCls} style={{ left: tabs.b, top: tabs.y }}>Recently viewed</button>
       </div>
       <div className="absolute bg-[#2b231f] h-px" style={tab === "related" ? { left: tabs.ux, top: tabs.uy, width: tabs.uwA } : { left: tabs.b, top: tabs.uy, width: tabs.uwB }} />
       <div className={`absolute left-0 w-full ${dk ? "top-[90px] h-[442px]" : "top-[59px] h-[413px] overflow-x-auto overflow-y-clip [scrollbar-width:none] snap-x snap-mandatory"}`}>

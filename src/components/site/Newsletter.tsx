@@ -27,7 +27,7 @@ export function Newsletter({ device }: { device: Device }) {
     e.preventDefault();
     const r = await integrations.email.subscribe(email.trim(), `newsletter-${device}`);
     setState(r.ok ? "done" : "error");
-    setMsg(r.ok ? "You're on the list. Your code is on its way." : r.message);
+    setMsg(r.ok ? "You’re on the list. Your code is on its way." : r.message);
     if (r.ok) track("newsletter_signup", { source: "footer" });
   }
 

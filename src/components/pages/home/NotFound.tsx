@@ -18,7 +18,7 @@ export function NotFoundDesktop() {
 export function NotFoundPhone() {
   return (
     <section className="relative h-[368px] w-[390px] overflow-clip">
-      <h1 className="absolute left-[16px] top-[96px] w-[358px] font-serif font-normal leading-[1.05] text-[36px] tracking-[-0.36px] text-[#2b231f]">
+      <h1 className="absolute left-[16px] top-[96px] w-[358px] font-serif font-normal leading-[1.05] text-[32px] tracking-[-0.36px] text-[#2b231f]">
         This page doesn&apos;t exist.
       </h1>
       <div className="absolute left-[16px] top-[158px] flex flex-col gap-[16px] items-start [&_span]:translate-y-px">

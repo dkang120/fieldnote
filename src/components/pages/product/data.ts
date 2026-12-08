@@ -35,8 +35,8 @@ export interface ProductContent {
   figStudy: boolean;
 }
 
-export const DISCLAIMER = "*Every bottle carries your name, so we can't restock it. If a scent isn't right, we'll remake it once in another house scent.";
-export const HELPER = "Printed on your label with the date it's filled. Up to 16 characters each.";
+export const DISCLAIMER = "*Every bottle carries your name, so we can’t restock it. If a scent isn’t right, we’ll remake it once in another house scent.";
+export const HELPER = "Printed on your label with the date it’s filled. Up to 16 characters each.";
 export const LABEL_MAX = 16;
 
 export function contentFor(s: Scent): ProductContent {

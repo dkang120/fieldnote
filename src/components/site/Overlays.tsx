@@ -134,7 +134,7 @@ function MenuOverlay() {
   useEscape(menuOpen, () => setMenuOpen(false));
   if (!menuOpen) return null;
   const close = () => setMenuOpen(false);
-  const items = [["/scents/", "Scents"], ["/build/", "Build your own"], ["/discovery/", "Discovery Set"], ["/how-its-made/", "How it's made"], ["/about/", "About"]];
+  const items = [["/scents/", "Scents"], ["/build/", "Build your own"], ["/discovery/", "Discovery Set"], ["/how-its-made/", "How it’s made"], ["/about/", "About"]];
   return (
     <div role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 bg-[#f7f4f0]">
       <div className="ov-p w-[390px] mx-auto h-full bg-[#f7f4f0] flex flex-col items-start">
@@ -173,7 +173,7 @@ function ReservePanel({ phone }: { phone: boolean }) {
     const r = await integrations.email.subscribe(email.trim(), `reserve:${reserve?.id ?? "bag"}`);
     if (!r.ok) { setErr("Enter a full email address, like you@school.edu."); return; }
     closeReserve();
-    showToast("Reserved. We'll email you when checkout opens.");
+    showToast("Reserved. We’ll email you when checkout opens.");
   }
   return (
     <form

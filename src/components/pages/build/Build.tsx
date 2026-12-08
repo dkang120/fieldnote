@@ -78,7 +78,7 @@ function Bases({ s, dev }: { s: BuildState; dev: Dev }) {
               <span className={`absolute left-0 top-[9px] size-[8px] rounded-full ${on ? "bg-[#2b231f]" : "border border-solid border-[#6b625b] group-hover:border-[#2b231f]"}`} />
             </span>
             <span className={`flex flex-col items-start ${d ? "gap-[6px]" : "gap-[4px]"}`}>
-              <span className={`font-serif ${INK} whitespace-nowrap ${on ? "italic" : "not-italic"} ${d ? "text-[22px] leading-[29px]" : "text-[21px] leading-[27px] relative top-[1px]"}`}>{a.name}</span>
+              <span className={`font-serif ${INK} whitespace-nowrap ${on ? "italic" : "not-italic"} ${d ? "text-[24px] leading-[30px]" : "text-[20px] leading-[26px] relative top-[1px]"}`}>{a.name}</span>
               <span className={`font-sans leading-[1.5] text-[14px] ${MUTED} ${d ? "w-[250px]" : "w-[320px]"}`}>{a.line}</span>
             </span>
           </button>
@@ -98,7 +98,7 @@ function Slider({ s, n, dev }: { s: BuildState; n: Note; dev: Dev }) {
   return (
     <div className={`flex flex-col items-start ${d ? "gap-[14px] w-[520px]" : "gap-[12px] w-[358px]"}`}>
       <div className="flex items-start justify-between w-full whitespace-nowrap">
-        <label htmlFor={id} className={`font-serif ${INK} ${d ? "text-[20px] leading-[26px]" : "text-[19px] leading-[25px]"}`}>{n.name}</label>
+        <label htmlFor={id} className={`font-serif ${INK} ${d ? "text-[20px] leading-[26px]" : "text-[20px] leading-[26px]"}`}>{n.name}</label>
         <p className={`font-mono leading-[17px] text-[12px] ${MUTED}`} aria-hidden>{n.level}%</p>
       </div>
       <div className="relative shrink-0" style={{ width: w, height: h }}>
@@ -127,7 +127,7 @@ function Slider({ s, n, dev }: { s: BuildState; n: Note; dev: Dev }) {
 function Strengths({ s, dev }: { s: BuildState; dev: Dev }) {
   const d = dev === "d";
   return (
-    <div role="radiogroup" aria-label="Strength" className={`flex items-baseline whitespace-nowrap ${d ? "gap-[40px] text-[24px] leading-[30px]" : "gap-[28px] text-[22px] leading-[28px]"}`}>
+    <div role="radiogroup" aria-label="Strength" className={`flex items-baseline whitespace-nowrap ${d ? "gap-[40px] text-[24px] leading-[30px]" : "gap-[28px] text-[20px] leading-[26px]"}`}>
       {(Object.keys(STRENGTH) as Strength[]).map((k, i) => {
         const on = s.strength === k;
         return (
@@ -267,7 +267,7 @@ function BuildDesktop({ s }: { s: BuildState }) {
           <section aria-label="Your blend" className="flex flex-col items-start w-[600px]">
             <p className={`${EYEBROW} ${MUTED}`}>Your blend</p>
             <div className="h-[20px] shrink-0" />
-            <p className={`font-serif leading-[35px] text-[30px] ${INK} w-[580px]`} aria-live="polite">{s.summary}</p>
+            <p className={`font-serif leading-[38px] text-[32px] ${INK} w-[580px]`} aria-live="polite">{s.summary}</p>
             <div className="h-[16px] shrink-0" />
             <Formula s={s} />
             <div className="h-[40px] shrink-0" />
@@ -327,7 +327,7 @@ function BuildPhone({ s }: { s: BuildState }) {
           <div aria-hidden className={`absolute left-[59px] top-[14px] h-[413px] w-[240px] flex flex-col items-center justify-center overflow-clip mix-blend-multiply opacity-90 ${INK} text-center whitespace-nowrap`}>
             <p className="font-sans leading-[15px] relative top-[1px] pl-[3.6px] text-[12px] tracking-[3.6px]">FIELDNOTE</p>
             <div className="h-[18px] shrink-0" />
-            <p className="font-serif leading-none text-[30px]">{s.baseName}</p>
+            <p className="font-serif leading-none text-[28px]">{s.baseName}</p>
             <div className="h-[12px] shrink-0" />
             <div className="h-px w-[96px] bg-[#2b231f] shrink-0" />
             <div className="h-[14px] shrink-0" />
