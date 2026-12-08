@@ -20,9 +20,8 @@
   --zp: 1;
   --zt: 1;
   --zd: 1;
-  --gp: 0px;
   --gt: 0px;
-  --gd: 0px;
+  --fw: 1440px;
 }
 
 @layer base {
@@ -51,32 +50,38 @@
 }
 @media (min-width: 1100px) { .bp-p, .bp-t { display: none; } }
 
-/* Full bleed: the frame is narrower than the window, so every full-width band (sections, header,
-   footer, full-width photos) extends its background or image into the side gutters. */
+/* Tablet: the frame stops growing at 1.1x and centers, so full-width bands (sections, header,
+   footer, full-width photos) extend their background or image into the side gutters. */
 .bp { --g: 0px; }
-.bp-p { --g: var(--gp); }
 .bp-t { --g: var(--gt); }
-.bp-d { --g: var(--gd); }
-:is(.bp-p [class~="w-[390px]"], .bp-t [class~="w-[768px]"], .bp-d [class~="w-[1440px]"], .bp .fn-bleed):not(img) { isolation: isolate; overflow-x: visible !important; overflow-y: clip !important; }
-:is(.bp-p [class~="w-[390px]"], .bp-t [class~="w-[768px]"], .bp-d [class~="w-[1440px]"], .bp .fn-bleed):not(img)::before {
+.bp-t [class~="w-[768px]"]:not(img) { isolation: isolate; overflow-x: visible !important; overflow-y: clip !important; }
+.bp-t [class~="w-[768px]"]:not(img)::before {
   content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(-1 * var(--g)); right: calc(-1 * var(--g));
   background: inherit; border: inherit; border-left: 0; border-right: 0; pointer-events: none;
 }
-:is(.bp-p [class~="w-[390px]"], .bp-t [class~="w-[768px]"], .bp-d [class~="w-[1440px]"], .bp .fn-bleed):not(img):not(.absolute, .fixed, .sticky) { position: relative; }
-:is(.bp-p [class~="w-[390px]"], .bp-t [class~="w-[768px]"], .bp-d [class~="w-[1440px]"], .bp .fn-bleed) > img:is(.inset-0, [class~="w-[1440px]"], [class~="w-[768px]"], [class~="w-[390px]"]) {
+.bp-t [class~="w-[768px]"]:not(img):not(.absolute, .fixed, .sticky) { position: relative; }
+.bp-t [class~="w-[768px]"] > img:is(.inset-0, [class~="w-[768px]"]) {
   left: calc(-1 * var(--g)) !important; right: auto !important; width: calc(100% + 2 * var(--g)) !important; max-width: none;
 }
-/* Edge photos in split rows: extend only the outer side. */
-.bp .fn-bleed-l { box-sizing: content-box; margin-left: calc(-1 * var(--g)); padding-left: var(--g); }
-.bp .fn-bleed-r { box-sizing: content-box; padding-right: var(--g); }
-.bp .fn-bleed > .fn-bleed-fill { left: calc(-1 * var(--g)) !important; width: calc(100% + 2 * var(--g)) !important; max-width: none; }
-.bp-d img[class~="w-[1440px]"] { width: calc(1440px + 2 * var(--g)) !important; }
-.bp-d .fixed[class~="w-[1440px]"] { left: var(--g); }
-/* Header and footer are flex rows, so they widen for real and keep their padding from the window edge. */
-.bp-d :is(header, footer)[class~="w-[1440px]"] { width: calc(1440px + 2 * var(--g)) !important; margin-inline: calc(-1 * var(--g)); }
-.bp-d :is(header, footer)[class~="w-[1440px]"]::before { content: none; }
-.bp-p :is(header, footer).fn-wide { width: calc(390px + 2 * var(--g)) !important; margin-inline: calc(-1 * var(--g)); }
+.bp-t .fn-bleed { isolation: isolate; overflow-x: visible !important; overflow-y: clip !important; }
+.bp-t .fn-bleed::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--g)); background: inherit; pointer-events: none; }
+.bp-t .fn-bleed > .fn-bleed-fill { left: calc(-1 * var(--g)) !important; width: calc(100% + 2 * var(--g)) !important; max-width: none; }
 .bp-t :is(header, footer).fn-wide { width: calc(768px + 2 * var(--g)) !important; margin-inline: calc(-1 * var(--g)); }
+
+/* Desktop is fluid: the 1440 design is laid out across the full window (--fw frame px wide).
+   Full-width bands stretch; DesktopFluid.tsx spreads the positioned content across the extra width.
+   Images and headings render at --zd (0.8 at 1440); UI and body text are counter-scaled back to their
+   real size (see the type rules below). .fl-measure restores the design width for measuring. */
+.bp-d { width: var(--fw, 1440px); }
+.bp-d :is([class~="w-[1440px]"], .fn-bleed, .fn-bleed-fill):not(.fixed) { width: 100% !important; max-width: none; }
+.bp-d .fixed[class~="w-[1440px]"] { width: var(--fw, 1440px) !important; }
+.bp-d .fn-bleed > .fn-bleed-fill { height: 100% !important; }
+.bp-d.fl-measure { width: 1440px; --ts: 1; }
+/* Real-size text needs room: fixed-width text boxes in the header and footer don't clip it. */
+.bp-d :is(header, footer) [class~="overflow-clip"] { overflow: visible; }
+.bp-d.fl-measure :is([class~="w-[1440px]"], .fn-bleed, .fn-bleed-fill):not(.fixed) { width: 1440px !important; }
+.bp-d.fl-measure [data-fl] { translate: none !important; }
+.bp-d.fl-measure [data-flh] { height: var(--flh0) !important; }
 
 /* Overlays (drawers, sheets, modals) sit outside the page frames and pick their own frame. */
 .ov-p { zoom: var(--zp); }
@@ -95,3 +100,29 @@
 /* Type roles (brand guide: Instrument Serif headings, Figtree UI/body, IBM Plex Mono labels).
    One label style site-wide: Plex Mono 12px, uppercase, 1.6px tracking. */
 .fn-label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 400; font-size: 12px; line-height: 1.3; letter-spacing: 1.6px; text-transform: uppercase; }
+
+/* Desktop type: text up to 18px keeps its real size inside the scaled frame. */
+.bp-d, .ov-d { --ts: calc(1 / var(--zd)); }
+.bp-d .text-\[10px\], .ov-d .text-\[10px\] { font-size: calc(10px * var(--ts)); }
+.bp-d .text-\[12px\], .ov-d .text-\[12px\] { font-size: calc(12px * var(--ts)); }
+.bp-d .text-\[14px\], .ov-d .text-\[14px\] { font-size: calc(14px * var(--ts)); }
+.bp-d .text-\[15px\], .ov-d .text-\[15px\] { font-size: calc(15px * var(--ts)); }
+.bp-d .text-\[16px\], .ov-d .text-\[16px\] { font-size: calc(16px * var(--ts)); }
+.bp-d .text-\[17px\], .ov-d .text-\[17px\] { font-size: calc(17px * var(--ts)); }
+.bp-d .text-\[18px\], .ov-d .text-\[18px\] { font-size: calc(18px * var(--ts)); }
+.bp-d .leading-\[14px\], .ov-d .leading-\[14px\] { line-height: calc(14px * var(--ts)); }
+.bp-d .leading-\[15px\], .ov-d .leading-\[15px\] { line-height: calc(15px * var(--ts)); }
+.bp-d .leading-\[16px\], .ov-d .leading-\[16px\] { line-height: calc(16px * var(--ts)); }
+.bp-d .leading-\[17px\], .ov-d .leading-\[17px\] { line-height: calc(17px * var(--ts)); }
+.bp-d .leading-\[18px\], .ov-d .leading-\[18px\] { line-height: calc(18px * var(--ts)); }
+.bp-d .leading-\[19px\], .ov-d .leading-\[19px\] { line-height: calc(19px * var(--ts)); }
+.bp-d .leading-\[20px\], .ov-d .leading-\[20px\] { line-height: calc(20px * var(--ts)); }
+.bp-d .leading-\[21px\], .ov-d .leading-\[21px\] { line-height: calc(21px * var(--ts)); }
+.bp-d .leading-\[22px\], .ov-d .leading-\[22px\] { line-height: calc(22px * var(--ts)); }
+.bp-d .leading-\[23px\], .ov-d .leading-\[23px\] { line-height: calc(23px * var(--ts)); }
+.bp-d .leading-\[24px\], .ov-d .leading-\[24px\] { line-height: calc(24px * var(--ts)); }
+.bp-d .leading-\[25px\], .ov-d .leading-\[25px\] { line-height: calc(25px * var(--ts)); }
+.bp-d .leading-\[26px\], .ov-d .leading-\[26px\] { line-height: calc(26px * var(--ts)); }
+.bp-d .leading-\[27px\], .ov-d .leading-\[27px\] { line-height: calc(27px * var(--ts)); }
+.bp-d .leading-\[28px\], .ov-d .leading-\[28px\] { line-height: calc(28px * var(--ts)); }
+.bp-d .fn-label, .ov-d .fn-label { font-size: calc(12px * var(--ts)); letter-spacing: calc(1.6px * var(--ts)); }

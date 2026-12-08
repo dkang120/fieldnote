@@ -37,7 +37,7 @@ function StepIndex({ s, dev }: { s: BuildState; dev: Dev }) {
             type="button"
             onClick={() => { s.reach(i); scrollToStep(dev, i); }}
             aria-current={on ? "step" : undefined}
-            style={{ width: (dev === "d" ? [44, 58, 88, 59] : [40, 55, 84, 55])[i] }}
+            style={{ minWidth: (dev === "d" ? [44, 58, 88, 59] : [40, 55, 84, 55])[i] }}
             className={`relative shrink-0 uppercase text-left ${on ? INK : `${MUTED} link-hover`}`}
           >
             {`${ROMAN[i]}${dev === "d" ? "  " : " "}${label}`}
